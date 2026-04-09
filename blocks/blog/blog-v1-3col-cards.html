@@ -1,0 +1,268 @@
+<!-- BLOCK: blog-v1-3col-cards
+     Section: Blog / News
+     Layout: Neutral bg, section header, 3-column article card grid. Each card:
+             image with tag badge overlay, meta line (date + read time), title,
+             excerpt (3-line clamp), learn-more link. View-all button below grid.
+     Tags: industrial grid content
+     Tokens: --color-primary, --color-bg-neutral, --color-bg-white,
+             --color-text-primary, --color-text-secondary, --color-text-muted,
+             --font-heading, --shadow-sm, --shadow-lg, --transition-base
+     Requires: container, section-header, reveal, learn-more
+     Responsive: 2-col at ≤1200px; 1-col, reduced padding at ≤768px -->
+
+<style>
+/* blog-v1: 3col-cards */
+
+.blog-v1 {
+  padding: 100px 0;
+  background: var(--color-bg-neutral);
+}
+
+.blog-v1-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.blog-v1-card {
+  background: var(--color-bg-white);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.blog-v1-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.blog-v1-card-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.blog-v1-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.blog-v1-card:hover .blog-v1-card-img img {
+  transform: scale(1.05);
+}
+
+.blog-v1-card-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.blog-v1-card-body {
+  padding: 24px;
+}
+
+.blog-v1-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.blog-v1-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.blog-v1-card-meta svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-text-muted);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.blog-v1-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  transition: color var(--transition-base);
+}
+
+.blog-v1-card:hover .blog-v1-card-body h3 {
+  color: var(--color-primary);
+}
+
+.blog-v1-card-body p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-v1-card-link {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--transition-base);
+}
+
+.blog-v1-card-link:hover {
+  gap: 10px;
+}
+
+.blog-v1-card-link svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-primary);
+  fill: none;
+  stroke-width: 2;
+}
+
+.blog-v1-view-all {
+  text-align: center;
+  margin-top: 48px;
+}
+
+@media (max-width: 1200px) {
+  .blog-v1-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-v1 {
+    padding: 64px 0;
+  }
+
+  .blog-v1-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+</style>
+
+<section class="blog-v1">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">{{section_label}}</span>
+      <h2 class="section-title">{{section_title}}</h2>
+      <p class="section-subtitle">{{section_subtitle}}</p>
+    </div>
+
+    <div class="blog-v1-grid">
+      <!-- Card 1 -->
+      <article class="blog-v1-card">
+        <div class="blog-v1-card-img">
+          <img src="{{image_1}}" alt="{{title_1}}">
+          <span class="blog-v1-card-tag">{{tag_1}}</span>
+        </div>
+        <div class="blog-v1-card-body">
+          <div class="blog-v1-card-meta">
+            <span>
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {{date_1}}
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{read_time_1}}
+            </span>
+          </div>
+          <h3>{{title_1}}</h3>
+          <p>{{excerpt_1}}</p>
+          <a href="{{link_1}}" class="blog-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="blog-v1-card">
+        <div class="blog-v1-card-img">
+          <img src="{{image_2}}" alt="{{title_2}}">
+          <span class="blog-v1-card-tag">{{tag_2}}</span>
+        </div>
+        <div class="blog-v1-card-body">
+          <div class="blog-v1-card-meta">
+            <span>
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {{date_2}}
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{read_time_2}}
+            </span>
+          </div>
+          <h3>{{title_2}}</h3>
+          <p>{{excerpt_2}}</p>
+          <a href="{{link_2}}" class="blog-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="blog-v1-card">
+        <div class="blog-v1-card-img">
+          <img src="{{image_3}}" alt="{{title_3}}">
+          <span class="blog-v1-card-tag">{{tag_3}}</span>
+        </div>
+        <div class="blog-v1-card-body">
+          <div class="blog-v1-card-meta">
+            <span>
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {{date_3}}
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {{read_time_3}}
+            </span>
+          </div>
+          <h3>{{title_3}}</h3>
+          <p>{{excerpt_3}}</p>
+          <a href="{{link_3}}" class="blog-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="blog-v1-view-all">
+      <a href="{{view_all_link}}" class="btn-outline">{{view_all_text}}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,185 @@
+<!-- BLOCK: stats-v1-counter-bar
+     Section: Key Numbers / Stats
+     Layout: White background, 4-column grid with animated counters. Large red numbers with orange "+" suffix, uppercase gray labels below. Thin vertical dividers between columns.
+     Tags: industrial data-driven
+     Tokens: --color-bg-white, --color-text-primary, --color-text-muted, --color-primary, --font-heading, --font-body
+     Requires: container, reveal
+     Responsive: Counter font reduced at ≤1200px; 2-col at ≤768px,
+             dividers hidden -->
+
+<style>
+  .numbers-bar {
+    background: var(--color-bg-white);
+    padding: 60px 0;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .number-item {
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+  }
+
+  /* Vertical divider between items */
+  .number-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 50%;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .number-value {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .number-suffix {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .number-label {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 1200px) {
+    .number-value {
+      font-size: 2.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .numbers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .number-item::after {
+      display: none;
+    }
+
+    .number-item {
+      padding: 20px 15px;
+    }
+
+    .number-value {
+      font-size: 2.2rem;
+    }
+
+    .number-suffix {
+      font-size: 1.5rem;
+    }
+
+    .number-label {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+<section class="numbers-bar">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-item reveal">
+        <div class="number-value">
+          <span class="counter" data-target="20" data-format="integer">0</span><span class="number-suffix">+</span>
+        </div>
+        <div class="number-label">{{stat_1_label}}</div>
+      </div>
+      <div class="number-item reveal">
+        <div class="number-value">
+          <span class="counter" data-target="5000" data-format="integer">0</span><span class="number-suffix">+</span>
+        </div>
+        <div class="number-label">{{stat_2_label}}</div>
+      </div>
+      <div class="number-item reveal">
+        <div class="number-value">
+          <span class="counter" data-target="50" data-format="integer">0</span><span class="number-suffix">+</span>
+        </div>
+        <div class="number-label">{{stat_3_label}}</div>
+      </div>
+      <div class="number-item reveal">
+        <div class="number-value">
+          <span class="counter" data-target="100" data-format="integer">0</span><span class="number-suffix">%</span>
+        </div>
+        <div class="number-label">{{stat_4_label}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    'use strict';
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      const format = el.getAttribute('data-format') || 'integer';
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out quad
+        const eased = 1 - (1 - progress) * (1 - progress);
+        const current = Math.floor(eased * target);
+
+        if (format === 'decimal') {
+          el.textContent = current.toFixed(1);
+        } else {
+          el.textContent = current.toLocaleString();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          if (format === 'decimal') {
+            el.textContent = target.toFixed(1);
+          } else {
+            el.textContent = target.toLocaleString();
+          }
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counters = document.querySelectorAll('.numbers-bar .counter');
+    if (!counters.length) return;
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const counter = entry.target;
+            if (!counter.dataset.animated) {
+              counter.dataset.animated = 'true';
+              animateCounter(counter);
+            }
+            observer.unobserve(counter);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    counters.forEach(function (counter) {
+      observer.observe(counter);
+    });
+  })();
+</script>

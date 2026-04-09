@@ -1,0 +1,344 @@
+<!-- BLOCK: solutions-v1-expanding-panels
+     Section: Solutions
+     Layout: Dark-background section with centered header, followed by a full-width
+             row of 5 equal vertical image panels filling 85vh. On hover the
+             targeted panel expands (flex:2.5) while siblings contract. Each
+             panel has a bottom-gradient overlay, icon, title that slides up,
+             and a description + learn-more link that fade in. Thin white
+             divider lines separate panels. Pure CSS — no JS required.
+     Tags: dark-section bold conversion
+     Tokens: --color-dark, --color-primary, --color-bg-white, --color-text-secondary, --font-heading, --font-body
+     Requires: section-header
+     Responsive: Title font reduced at ≤1200px; panels become horizontal scroll
+             strip (scroll-snap, 80% width each) with description always visible
+             and dividers hidden at ≤768px -->
+
+<style>
+/* sol-v1: expanding-panels */
+
+/* ---- Section shell ---- */
+.sol-v1 {
+  padding: 0;
+  background: var(--color-dark);
+  overflow: hidden;
+}
+
+/* ---- Section header ---- */
+.sol-v1-head {
+  text-align: center;
+  padding: clamp(48px, 6vw, 80px) 24px 40px;
+}
+
+.sol-v1-head .section-title {
+  color: var(--color-bg-white);
+}
+
+.sol-v1-head .section-subtitle {
+  color: rgba(255,255,255,0.50);
+}
+
+/* ---- Panels container ---- */
+.sol-v1-panels {
+  display: flex;
+  width: 100%;
+  height: 85vh;
+  min-height: 600px;
+}
+
+/* ---- Individual panel ---- */
+.sol-v1-panel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sol-v1-panels:hover .sol-v1-panel:hover {
+  flex: 2.5;
+}
+
+/* Background image */
+.sol-v1-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.sol-v1-panel:hover img {
+  transform: scale(1.05);
+}
+
+/* Bottom gradient overlay */
+.sol-v1-panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.75) 0%,
+    rgba(0,0,0,0.05) 50%
+  );
+  transition: background 0.5s ease;
+}
+
+.sol-v1-panel:hover .sol-v1-panel-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.60) 0%,
+    rgba(0,0,0,0.00) 60%
+  );
+}
+
+/* Content area */
+.sol-v1-panel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 24px;
+  z-index: 2;
+}
+
+/* Icon */
+.sol-v1-panel-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  opacity: 0.90;
+  display: block;
+}
+
+/* Title */
+.sol-v1-panel-title {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-bg-white);
+  transition: transform 0.4s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sol-v1-panel:hover .sol-v1-panel-title {
+  transform: translateY(-4px);
+  white-space: normal;
+  text-overflow: clip;
+}
+
+/* Description — hidden until hover */
+.sol-v1-panel-desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.70);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  transition:
+    max-height 0.5s ease,
+    opacity    0.4s ease,
+    margin     0.5s ease;
+}
+
+.sol-v1-panel:hover .sol-v1-panel-desc {
+  max-height: 100px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+/* Learn-more link */
+.sol-v1-panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.15s;
+}
+
+.sol-v1-panel:hover .sol-v1-panel-link {
+  opacity: 1;
+}
+
+.sol-v1-panel-link:hover {
+  text-decoration: underline;
+}
+
+/* Vertical divider between panels */
+.sol-v1-panel-divider {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  width: 1px;
+  height: 90%;
+  background: rgba(255,255,255,0.10);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1200px) {
+  .sol-v1-panel-title {
+    font-size: clamp(15px, 1.6vw, 20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .sol-v1-panels {
+    flex-direction: row;
+    height: auto;
+    min-height: unset;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sol-v1-panel {
+    flex: 0 0 80%;
+    height: 75vw;
+    min-height: 320px;
+    scroll-snap-align: start;
+  }
+
+  /* Always show description on mobile — no hover */
+  .sol-v1-panel-desc {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 8px;
+  }
+
+  .sol-v1-panel-link {
+    opacity: 1;
+  }
+
+  .sol-v1-panel-title {
+    white-space: normal;
+  }
+
+  /* Hide dividers in scroll strip */
+  .sol-v1-panel-divider {
+    display: none;
+  }
+
+  /* Prevent panels-hover rule from triggering on touch */
+  .sol-v1-panels:hover .sol-v1-panel:hover {
+    flex: 0 0 80%;
+  }
+}
+</style>
+
+<section class="sol-v1" id="solutions">
+
+  <!-- ── Section header ── -->
+  <div class="sol-v1-head">
+    <div class="section-header">
+      <span class="section-tag">{{section_tag}}</span>
+      <h2 class="section-title">{{section_title}}</h2>
+      <p class="section-subtitle">{{section_subtitle}}</p>
+    </div>
+  </div>
+
+  <!-- ── Expanding panels ── -->
+  <div class="sol-v1-panels">
+
+    <!-- Panel 1 -->
+    <div class="sol-v1-panel">
+      <img src="{{panel_1_image}}" alt="{{panel_1_alt}}" loading="lazy">
+      <div class="sol-v1-panel-overlay"></div>
+      <div class="sol-v1-panel-content">
+        <span class="sol-v1-panel-icon">{{panel_1_icon}}</span>
+        <div class="sol-v1-panel-title">{{panel_1_title}}</div>
+        <p class="sol-v1-panel-desc">{{panel_1_description}}</p>
+        <a href="{{panel_1_link_url}}" class="sol-v1-panel-link">
+          {{panel_1_link_text}}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="sol-v1-panel-divider"></div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="sol-v1-panel">
+      <img src="{{panel_2_image}}" alt="{{panel_2_alt}}" loading="lazy">
+      <div class="sol-v1-panel-overlay"></div>
+      <div class="sol-v1-panel-content">
+        <span class="sol-v1-panel-icon">{{panel_2_icon}}</span>
+        <div class="sol-v1-panel-title">{{panel_2_title}}</div>
+        <p class="sol-v1-panel-desc">{{panel_2_description}}</p>
+        <a href="{{panel_2_link_url}}" class="sol-v1-panel-link">
+          {{panel_2_link_text}}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="sol-v1-panel-divider"></div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="sol-v1-panel">
+      <img src="{{panel_3_image}}" alt="{{panel_3_alt}}" loading="lazy">
+      <div class="sol-v1-panel-overlay"></div>
+      <div class="sol-v1-panel-content">
+        <span class="sol-v1-panel-icon">{{panel_3_icon}}</span>
+        <div class="sol-v1-panel-title">{{panel_3_title}}</div>
+        <p class="sol-v1-panel-desc">{{panel_3_description}}</p>
+        <a href="{{panel_3_link_url}}" class="sol-v1-panel-link">
+          {{panel_3_link_text}}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="sol-v1-panel-divider"></div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="sol-v1-panel">
+      <img src="{{panel_4_image}}" alt="{{panel_4_alt}}" loading="lazy">
+      <div class="sol-v1-panel-overlay"></div>
+      <div class="sol-v1-panel-content">
+        <span class="sol-v1-panel-icon">{{panel_4_icon}}</span>
+        <div class="sol-v1-panel-title">{{panel_4_title}}</div>
+        <p class="sol-v1-panel-desc">{{panel_4_description}}</p>
+        <a href="{{panel_4_link_url}}" class="sol-v1-panel-link">
+          {{panel_4_link_text}}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+      <div class="sol-v1-panel-divider"></div>
+    </div>
+
+    <!-- Panel 5 (last panel: omit divider) -->
+    <div class="sol-v1-panel">
+      <img src="{{panel_5_image}}" alt="{{panel_5_alt}}" loading="lazy">
+      <div class="sol-v1-panel-overlay"></div>
+      <div class="sol-v1-panel-content">
+        <span class="sol-v1-panel-icon">{{panel_5_icon}}</span>
+        <div class="sol-v1-panel-title">{{panel_5_title}}</div>
+        <p class="sol-v1-panel-desc">{{panel_5_description}}</p>
+        <a href="{{panel_5_link_url}}" class="sol-v1-panel-link">
+          {{panel_5_link_text}}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>

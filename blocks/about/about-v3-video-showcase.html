@@ -1,0 +1,354 @@
+<!-- BLOCK: about-v3-video-showcase
+     Section: About / Company
+     Layout: Dark-background section. Top row: heading + body text left (max 680px),
+             two pill CTA buttons right. Below: full-width 16:9 video player (max 1100px,
+             centered) with poster overlay, centered play button, and bottom-left label.
+     Tags: dark-section video-bg bold
+     Tokens: --color-dark, --color-primary, --color-bg-white, --color-text-secondary,
+             --font-heading, --font-body, --shadow-md, --transition-base
+     Requires: container, reveal
+     Responsive: top row stacks at ≤1200px, play button shrinks + text centered at ≤768px -->
+
+<style>
+/* about-v3: video-showcase */
+
+.about-v3 {
+  position: relative;
+  background: var(--color-dark);
+  overflow: hidden;
+  padding: clamp(60px, 8vw, 100px) 0 clamp(48px, 6vw, 80px);
+}
+
+.about-v3-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cellipse cx='450' cy='300' rx='440' ry='280' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cellipse cx='450' cy='300' rx='320' ry='200' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cellipse cx='450' cy='300' rx='200' ry='120' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.about-v3-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.about-v3-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.about-v3-text {
+  max-width: 680px;
+}
+
+.about-v3-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-bg-white);
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.about-v3-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.65);
+}
+
+.about-v3-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding-top: 12px;
+  flex-shrink: 0;
+}
+
+.about-v3-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 40px;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.about-v3-btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.about-v3-btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.95);
+  color: var(--color-dark);
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.about-v3-btn-white:hover {
+  background: var(--color-bg-white);
+}
+
+/* ---- Video player ---- */
+
+.about-v3-video {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1100px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  background: rgba(0,0,0,0.9);
+}
+
+.about-v3-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-v3-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url('{{poster_image}}') center / cover no-repeat;
+  transition: opacity 0.5s ease;
+}
+
+.about-v3-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  transition: background var(--transition-base);
+}
+
+.about-v3-video:hover .about-v3-overlay {
+  background: rgba(0,0,0,0.15);
+}
+
+.about-v3-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.about-v3-play::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 14px 0 14px 24px;
+  border-color: transparent transparent transparent var(--color-bg-white);
+  margin-left: 4px;
+}
+
+.about-v3-video:hover .about-v3-play {
+  transform: translate(-50%, -50%) scale(1.1);
+  opacity: 1;
+  box-shadow: var(--shadow-lg);
+}
+
+.about-v3-label {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 3;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-bg-white);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.4s ease;
+}
+
+.about-v3-label::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+/* Hidden states when video is playing */
+
+.about-v3-poster.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.about-v3-poster.hidden ~ .about-v3-overlay {
+  opacity: 0;
+}
+
+.about-v3-poster.hidden ~ .about-v3-label {
+  opacity: 0;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+  .about-v3-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-v3-text {
+    max-width: 100%;
+  }
+
+  .about-v3-btns {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-v3 {
+    padding: 60px 0 48px;
+  }
+
+  .about-v3-top {
+    text-align: center;
+    align-items: center;
+  }
+
+  .about-v3-btns {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .about-v3-play {
+    width: 50px;
+    height: 50px;
+  }
+
+  .about-v3-play::after {
+    border-width: 9px 0 9px 16px;
+  }
+
+  .about-v3-label {
+    font-size: 12px;
+    bottom: 16px;
+    left: 16px;
+  }
+}
+</style>
+
+<section class="about-v3" id="about">
+  <div class="about-v3-bg" aria-hidden="true"></div>
+  <div class="about-v3-gradient" aria-hidden="true"></div>
+  <div class="container">
+
+    <div class="about-v3-top">
+      <div class="about-v3-text reveal">
+        <h2 class="about-v3-h2">{{heading}}</h2>
+        <p class="about-v3-desc">{{description}}</p>
+      </div>
+      <div class="about-v3-btns reveal reveal-d1">
+        <a href="{{primary_cta_url}}" class="about-v3-btn-primary">{{primary_cta_text}}</a>
+        <a href="{{secondary_cta_url}}" class="about-v3-btn-white">{{secondary_cta_text}}</a>
+      </div>
+    </div>
+
+    <div class="about-v3-video reveal reveal-d2" id="about-v3-video-player">
+      <video id="about-v3-vid" preload="metadata" playsinline>
+        <source src="{{video_src}}" type="video/mp4">
+      </video>
+      <div class="about-v3-poster" id="about-v3-poster">
+        <div class="about-v3-overlay"></div>
+      </div>
+      <div class="about-v3-play" id="about-v3-play" role="button" aria-label="Play video" tabindex="0"></div>
+      <div class="about-v3-label">{{video_label}}</div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var wrapper = document.getElementById('about-v3-video-player');
+  if (!wrapper) return;
+
+  var vid    = document.getElementById('about-v3-vid');
+  var poster = document.getElementById('about-v3-poster');
+  var play   = document.getElementById('about-v3-play');
+
+  function showPoster() {
+    poster.classList.remove('hidden');
+    play.setAttribute('aria-label', 'Play video');
+  }
+
+  function hidePoster() {
+    poster.classList.add('hidden');
+    play.setAttribute('aria-label', 'Pause video');
+  }
+
+  function togglePlay() {
+    if (vid.paused) {
+      vid.play();
+      hidePoster();
+    } else {
+      vid.pause();
+      showPoster();
+    }
+  }
+
+  wrapper.addEventListener('click', togglePlay);
+
+  play.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      togglePlay();
+    }
+  });
+
+  vid.addEventListener('ended', showPoster);
+})();
+</script>

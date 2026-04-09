@@ -1,0 +1,100 @@
+<!-- BLOCK: topbar-v3-social-icons
+     Section: Top Bar / Contact Strip
+     Layout: Thin horizontal bar, 40px height. Left: phone + email with
+             icons. Right: social media icon circles + language dropdown.
+             Scrolled state inverts to primary bg with dark text.
+     Tags: industrial dark-chrome
+     Tokens: --color-primary, --color-dark, --color-bg-white,
+             --color-text-secondary, --transition-base
+     Requires: (none)
+     Responsive: Social icons hidden at ≤1200px; email + right group
+             hidden at ≤768px, reduced height -->
+
+<style>
+/* topbar-v3: social-icons */
+.topbar-v3 {
+  background: transparent;
+  padding: 0 5%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition-base);
+}
+.topbar-v3-left { display: flex; align-items: center; gap: 24px; }
+.topbar-v3-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 16px; color: var(--color-bg-white); font-weight: 400;
+  transition: color var(--transition-base);
+}
+.topbar-v3-item svg {
+  width: 18px; height: 18px; fill: var(--color-bg-white);
+  transition: fill var(--transition-base);
+}
+.topbar-v3-item a { color: inherit; transition: opacity 0.2s; }
+.topbar-v3-item a:hover { opacity: 0.7; }
+
+.topbar-v3-right { display: flex; align-items: center; gap: 8px; }
+.topbar-v3-social { display: flex; align-items: center; gap: 6px; }
+.topbar-v3-social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-primary);
+  transition: opacity 0.2s;
+}
+.topbar-v3-social a:hover { opacity: 0.8; }
+.topbar-v3-social a svg { width: 14px; height: 14px; fill: var(--color-bg-white); }
+
+.topbar-v3-lang {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--color-bg-white);
+  cursor: pointer;
+  padding: 4px 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 3px;
+  margin-left: 8px;
+  transition: all var(--transition-base);
+}
+
+/* Scrolled state — applied via parent wrapper */
+.header-scrolled .topbar-v3 { background: var(--color-primary); }
+.header-scrolled .topbar-v3-item { color: var(--color-dark); }
+.header-scrolled .topbar-v3-item svg { fill: var(--color-dark); }
+.header-scrolled .topbar-v3-item a { color: var(--color-dark); }
+.header-scrolled .topbar-v3-lang {
+  color: var(--color-dark);
+  border-color: rgba(0,0,0,0.2);
+}
+
+@media (max-width: 1200px) {
+  .topbar-v3-social { display: none; }
+  .topbar-v3-item { font-size: 14px; }
+}
+@media (max-width: 768px) {
+  .topbar-v3 { height: 36px; padding: 0 4%; }
+  .topbar-v3-item { font-size: 14px; }
+  .topbar-v3-item:nth-child(2) { display: none; }
+  .topbar-v3-right { display: none; }
+}
+</style>
+
+<div class="topbar-v3">
+  <div class="topbar-v3-left">
+    <div class="topbar-v3-item">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <a href="tel:{{phone}}">{{phone}}</a>
+    </div>
+    <div class="topbar-v3-item">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <a href="mailto:{{email}}">{{email}}</a>
+    </div>
+  </div>
+  <div class="topbar-v3-right">
+    <div class="topbar-v3-social">
+      <a href="{{social_1_url}}" title="{{social_1_label}}">{{social_1_icon_svg}}</a>
+      <a href="{{social_2_url}}" title="{{social_2_label}}">{{social_2_icon_svg}}</a>
+      <a href="{{social_3_url}}" title="{{social_3_label}}">{{social_3_icon_svg}}</a>
+    </div>
+    <div class="topbar-v3-lang">{{lang_label}} <svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg></div>
+  </div>
+</div>

@@ -1,0 +1,140 @@
+<!-- BLOCK: features-v2-accent-border-cards
+     Section: Features / Why Choose Us
+     Layout: White bg, centered section header, 3x2 card grid. Alternating card styles:
+             odd cards have accent left border on white bg, even cards have warm neutral bg.
+             Each card: outline SVG icon in accent color, bold title, description.
+             Hover lifts card with shadow.
+     Tags: elegant grid
+     Tokens: --color-bg-white, --color-bg-neutral, --color-accent, --color-text-primary,
+             --color-text-secondary, --font-heading, --font-body, --transition-base
+     Requires: container, section-header, reveal
+     Responsive: 2-col at ≤1200px, 1-col at ≤768px -->
+
+<style>
+/* features-v2: accent-border-cards */
+
+.features-accent {
+  padding: 100px 0;
+  background: var(--color-bg-white);
+}
+
+.features-accent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.features-accent-card {
+  padding: 32px 28px;
+  transition: all var(--transition-base);
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.features-accent-card:nth-child(odd) {
+  background: var(--color-bg-white);
+  border-left: 4px solid var(--color-accent);
+}
+
+.features-accent-card:nth-child(even) {
+  background: var(--color-bg-neutral);
+}
+
+.features-accent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  border-color: rgba(0,0,0,0.06);
+}
+
+.features-accent-card:nth-child(odd):hover {
+  border-left-color: var(--color-accent);
+}
+
+.features-accent-icon {
+  margin-bottom: 16px;
+}
+
+.features-accent-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--color-accent);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.features-accent-card h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 7px;
+}
+
+.features-accent-card p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 1200px) {
+  .features-accent-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .features-accent {
+    padding: 60px 0;
+  }
+
+  .features-accent-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 36px;
+  }
+}
+</style>
+
+<section class="features-accent">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">{{tag}}</span>
+      <h2 class="section-title">{{title}}</h2>
+      <p class="section-subtitle">{{subtitle}}</p>
+    </div>
+    <div class="features-accent-grid">
+      <div class="features-accent-card reveal">
+        <div class="features-accent-icon">{{feature_1_icon_svg}}</div>
+        <h3>{{feature_1_title}}</h3>
+        <p>{{feature_1_description}}</p>
+      </div>
+      <div class="features-accent-card reveal">
+        <div class="features-accent-icon">{{feature_2_icon_svg}}</div>
+        <h3>{{feature_2_title}}</h3>
+        <p>{{feature_2_description}}</p>
+      </div>
+      <div class="features-accent-card reveal">
+        <div class="features-accent-icon">{{feature_3_icon_svg}}</div>
+        <h3>{{feature_3_title}}</h3>
+        <p>{{feature_3_description}}</p>
+      </div>
+      <div class="features-accent-card reveal">
+        <div class="features-accent-icon">{{feature_4_icon_svg}}</div>
+        <h3>{{feature_4_title}}</h3>
+        <p>{{feature_4_description}}</p>
+      </div>
+      <div class="features-accent-card reveal">
+        <div class="features-accent-icon">{{feature_5_icon_svg}}</div>
+        <h3>{{feature_5_title}}</h3>
+        <p>{{feature_5_description}}</p>
+      </div>
+      <div class="features-accent-card reveal">
+        <div class="features-accent-icon">{{feature_6_icon_svg}}</div>
+        <h3>{{feature_6_title}}</h3>
+        <p>{{feature_6_description}}</p>
+      </div>
+    </div>
+  </div>
+</section>

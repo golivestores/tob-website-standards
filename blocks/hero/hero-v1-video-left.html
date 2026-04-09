@@ -1,0 +1,223 @@
+<!-- BLOCK: hero-v1-video-left
+     Section: Hero
+     Layout: Full-viewport (92vh) dark section. Video background with low opacity,
+             grid texture overlay, diagonal slash accent. Left-aligned content:
+             badge pill, large uppercase headline with highlighted word, subtitle,
+             two CTA buttons side by side.
+     Tags: industrial video-bg bold
+     Tokens: --color-dark, --color-primary, --color-accent, --color-accent-hover,
+             --color-bg-white, --font-heading, --font-body, --transition-base
+     Requires: container, noise-overlay, btn-primary, btn-outline
+     Responsive: Content max-width narrowed at ≤1200px; reduced min-height to 80vh,
+             slash hidden, buttons stacked at ≤768px -->
+
+<style>
+/* hero-v1: video-left */
+
+.hero-v1 {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: var(--color-dark);
+  overflow: hidden;
+}
+
+/* Grid texture */
+.hero-v1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+}
+
+.hero-v1-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.hero-v1-bg-image {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+/* Diagonal slash accent */
+.hero-v1-slash {
+  position: absolute;
+  right: 38%;
+  top: 0;
+  width: 180px;
+  height: 100%;
+  background: linear-gradient(165deg, transparent 0%, var(--color-primary) 48%, var(--color-primary) 52%, transparent 100%);
+  opacity: 0.12;
+  z-index: 2;
+}
+
+.hero-v1-content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+}
+
+.hero-v1-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+  animation: hero-v1-fadeUp 0.8s ease both;
+  animation-delay: 0.2s;
+}
+
+.hero-v1-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: hero-v1-pulseDot 2s ease infinite;
+}
+
+@keyframes hero-v1-pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-v1 h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 800;
+  color: var(--color-bg-white);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+  animation: hero-v1-fadeUp 0.8s ease both;
+  animation-delay: 0.4s;
+}
+
+.hero-v1 h1 em {
+  font-style: normal;
+  color: var(--color-accent);
+  position: relative;
+}
+
+.hero-v1-sub {
+  font-size: 18px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 520px;
+  animation: hero-v1-fadeUp 0.8s ease both;
+  animation-delay: 0.6s;
+}
+
+.hero-v1-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: hero-v1-fadeUp 0.8s ease both;
+  animation-delay: 0.8s;
+}
+
+@keyframes hero-v1-fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1200px) {
+  .hero-v1-content {
+    max-width: 580px;
+  }
+
+  .hero-v1-slash {
+    opacity: 0.08;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v1 {
+    min-height: 80vh;
+  }
+
+  .hero-v1-bg-image {
+    width: 100%;
+    opacity: 0.15;
+  }
+
+  .hero-v1-slash {
+    display: none;
+  }
+}
+</style>
+
+<section class="hero-v1 noise-overlay">
+  <div class="hero-v1-slash"></div>
+  <video class="hero-v1-video" autoplay muted loop playsinline poster="{{poster_src}}">
+    <source src="{{video_src}}" type="video/mp4">
+  </video>
+  <!-- Fallback image if video fails -->
+  <img class="hero-v1-bg-image" src="{{poster_src}}" alt="Hero background" loading="eager" id="heroV1FallbackImg">
+  <div class="container">
+    <div class="hero-v1-content">
+      <div class="hero-v1-badge">{{badge_text}}</div>
+      <h1>{{headline}} <em>{{highlight}}</em></h1>
+      <p class="hero-v1-sub">{{subtitle}}</p>
+      <div class="hero-v1-buttons">
+        <a href="#contact" class="btn-primary">
+          {{cta_primary}}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#products" class="btn-outline">{{cta_secondary}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ---- Hero Video: hide fallback image when video plays ---- */
+  var heroVideo = document.querySelector('.hero-v1-video');
+  var heroFallback = document.getElementById('heroV1FallbackImg');
+  if (heroVideo && heroFallback) {
+    heroVideo.addEventListener('playing', function() {
+      heroFallback.style.display = 'none';
+    });
+    /* If video fails to load, keep the fallback image visible */
+    heroVideo.addEventListener('error', function() {
+      heroVideo.style.display = 'none';
+      heroFallback.style.display = 'block';
+    });
+  }
+})();
+</script>

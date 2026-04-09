@@ -1,0 +1,248 @@
+<!-- BLOCK: about-v4-slider-stats-split
+     Section: About Company
+     Layout: Top: 2-col split — image slider with dot nav + decorative
+             corner square (left 48%) + label, heading, description,
+             service items with icon dots (right 48%). Bottom: 3-col
+             stats bar with outline stroke numbers, parallelogram accent
+             ::after, middle card elevated with semi-transparent bg.
+             Background image support on section.
+     Tags: industrial split-layout data-driven
+     Tokens: --color-primary, --color-accent, --color-bg-white,
+             --color-text-primary, --color-text-secondary,
+             --transition-base
+     Requires: reveal
+     Responsive: Text stacked at ≤1200px; 1-col at ≤768px, stats
+             stacked, corner hidden -->
+
+<style>
+/* about-v4: slider-stats-split */
+.about-v4 {
+  padding: 6vw 0 0;
+  background: var(--color-bg-white);
+  background-size: contain;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+}
+.about-v4-grid {
+  display: flex; flex-wrap: wrap;
+  width: 90%; max-width: 1600px; margin: 0 auto; gap: 4%;
+}
+.about-v4-left { flex: 0 0 48%; position: relative; }
+.about-v4-corner {
+  position: absolute; top: -30px; left: -30px;
+  width: 80px; height: 80px;
+  background: var(--color-primary); z-index: 0;
+}
+.about-v4-slider {
+  position: relative; width: 100%;
+  aspect-ratio: 4/3; overflow: hidden; z-index: 1;
+}
+.about-v4-slide {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity 0.8s ease;
+}
+.about-v4-slide.active { opacity: 1; }
+.about-v4-slide img { width: 100%; height: 100%; object-fit: cover; }
+.about-v4-slider-dots {
+  position: absolute; bottom: 16px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 5;
+}
+.about-v4-slider-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer; transition: all var(--transition-base);
+}
+.about-v4-slider-dot.active { background: var(--color-accent); }
+
+.about-v4-right { flex: 0 0 48%; }
+.about-v4-label {
+  font-size: 16px; font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.about-v4-heading {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800; font-style: italic;
+  color: var(--color-text-primary);
+  line-height: 1.3; margin-bottom: 20px;
+}
+.about-v4-text {
+  font-size: 16px; line-height: 1.7;
+  color: var(--color-text-secondary); margin-bottom: 24px;
+}
+.about-v4-service-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 18px; font-weight: 700;
+  color: var(--color-text-primary); margin-bottom: 8px;
+}
+.about-v4-dot {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--color-primary);
+  display: flex; align-items: center; justify-content: center;
+}
+.about-v4-dot svg { width: 14px; height: 14px; fill: var(--color-bg-white); }
+.about-v4-service-text {
+  font-size: 16px; line-height: 1.7;
+  color: var(--color-text-secondary); margin-bottom: 24px;
+}
+
+/* Stats bar */
+.about-v4-stats { padding: 3vw 3% 4vw; background: transparent; }
+.about-v4-stats-grid {
+  display: flex; flex-wrap: nowrap;
+  width: 94%; max-width: 1600px; margin: 0 auto;
+  gap: 0; align-items: flex-start;
+}
+.about-v4-stat {
+  flex: 1; padding: 30px 8% 30px;
+  position: relative; background: transparent; border: none;
+}
+.about-v4-stat:nth-child(2) {
+  background: rgba(255,255,255,0.48);
+  border: 1px solid rgba(255,255,255,1);
+  margin-top: 40px;
+}
+.about-v4-stat::after {
+  content: ''; position: absolute;
+  clip-path: polygon(30% 0%, 100% 0%, 70% 100%, 0% 100%);
+  background-color: var(--color-primary);
+  width: 22%; height: 73%; right: 4%; top: 20%; z-index: 1;
+}
+.about-v4-stat-number { display: flex; align-items: flex-start; height: 60px; line-height: 60px; }
+.about-v4-stat-num {
+  font-size: 74px; font-weight: 700;
+  -webkit-text-stroke: 3px var(--color-text-primary);
+  color: transparent; line-height: 1; font-style: italic;
+}
+.about-v4-stat-suffix {
+  font-size: 16px; font-weight: 700;
+  line-height: 2; padding-left: 10px;
+  color: var(--color-text-primary);
+}
+.about-v4-stat-label {
+  font-size: 16px; color: var(--color-text-secondary); margin-top: 10px;
+}
+
+@media (max-width: 1200px) {
+  .about-v4-heading { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+  .about-v4-stat-num { font-size: 56px; }
+}
+@media (max-width: 768px) {
+  .about-v4-left, .about-v4-right { flex: 0 0 100%; }
+  .about-v4-left { margin-bottom: 2rem; }
+  .about-v4-corner { display: none; }
+  .about-v4-stats-grid { flex-wrap: wrap; }
+  .about-v4-stat { flex: 0 0 100%; padding: 20px 8%; }
+  .about-v4-stat:nth-child(2) { margin-top: 0; }
+  .about-v4-stat::after { width: 18%; height: 60%; right: 3%; top: 25%; }
+  .about-v4-stat-num { font-size: 48px; -webkit-text-stroke: 2px var(--color-text-primary); }
+}
+</style>
+
+<section class="about-v4" style="background-image: url('{{bg_image}}');">
+  <div class="about-v4-grid">
+    <div class="about-v4-left reveal">
+      <div class="about-v4-corner"></div>
+      <div class="about-v4-slider" id="aboutV4Slider">
+        <div class="about-v4-slide active"><img src="{{slide_1_image}}" alt="{{slide_1_alt}}" loading="lazy"></div>
+        <div class="about-v4-slide"><img src="{{slide_2_image}}" alt="{{slide_2_alt}}" loading="lazy"></div>
+        <div class="about-v4-slide"><img src="{{slide_3_image}}" alt="{{slide_3_alt}}" loading="lazy"></div>
+        <div class="about-v4-slider-dots">
+          <div class="about-v4-slider-dot active" data-idx="0"></div>
+          <div class="about-v4-slider-dot" data-idx="1"></div>
+          <div class="about-v4-slider-dot" data-idx="2"></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-v4-right reveal">
+      <div class="about-v4-label">{{tag}}</div>
+      <div class="about-v4-heading">{{title}}</div>
+      <div class="about-v4-text">{{description}}</div>
+      <div class="about-v4-service-title">
+        <div class="about-v4-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        {{service_1_title}}
+      </div>
+      <div class="about-v4-service-text">{{service_1_description}}</div>
+      <div class="about-v4-service-title">
+        <div class="about-v4-dot"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        {{service_2_title}}
+      </div>
+      <div class="about-v4-service-text">{{service_2_description}}</div>
+    </div>
+  </div>
+
+  <div class="about-v4-stats">
+    <div class="about-v4-stats-grid">
+      <div class="about-v4-stat">
+        <div class="about-v4-stat-number">
+          <span class="about-v4-stat-num" data-target="{{stat_1_value}}">0</span>
+          <span class="about-v4-stat-suffix">{{stat_1_suffix}}</span>
+        </div>
+        <div class="about-v4-stat-label">{{stat_1_label}}</div>
+      </div>
+      <div class="about-v4-stat">
+        <div class="about-v4-stat-number">
+          <span class="about-v4-stat-num" data-target="{{stat_2_value}}">0</span>
+          <span class="about-v4-stat-suffix">{{stat_2_suffix}}</span>
+        </div>
+        <div class="about-v4-stat-label">{{stat_2_label}}</div>
+      </div>
+      <div class="about-v4-stat">
+        <div class="about-v4-stat-number">
+          <span class="about-v4-stat-num" data-target="{{stat_3_value}}">0</span>
+          <span class="about-v4-stat-suffix">{{stat_3_suffix}}</span>
+        </div>
+        <div class="about-v4-stat-label">{{stat_3_label}}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+  /* Image slider */
+  var slider = document.getElementById('aboutV4Slider');
+  if (!slider) return;
+  var slides = slider.querySelectorAll('.about-v4-slide');
+  var dots = slider.querySelectorAll('.about-v4-slider-dot');
+  var idx = 0;
+  function show(n) {
+    slides[idx].classList.remove('active');
+    dots[idx].classList.remove('active');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('active');
+    dots[idx].classList.add('active');
+  }
+  dots.forEach(function(d) {
+    d.addEventListener('click', function() { show(+d.dataset.idx); });
+  });
+  setInterval(function() { show(idx + 1); }, 4000);
+
+  /* Counter animation */
+  var nums = document.querySelectorAll('.about-v4-stat-num');
+  var observed = false;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !observed) {
+        observed = true;
+        nums.forEach(function(el) {
+          var target = parseInt(el.dataset.target) || 0;
+          var start = 0;
+          var duration = 2000;
+          var startTime = null;
+          function step(ts) {
+            if (!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            el.textContent = Math.floor(progress * target);
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  if (nums.length) observer.observe(nums[0].closest('.about-v4-stats'));
+})();
+</script>

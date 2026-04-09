@@ -1,0 +1,106 @@
+<!-- BLOCK: topbar-v1
+     Section: Top Info Bar
+     Layout: Thin dark horizontal bar. Contact info (phone, email with icons) left, language switcher buttons right.
+     Tags: industrial dark-chrome
+     Tokens: --color-dark, --color-accent, --color-bg-white, --font-body, --transition-base
+     Requires: container
+     Responsive: Contact gap reduced at ≤1200px; language switcher
+             hidden at ≤768px -->
+
+<style>
+  .top-bar {
+    background: var(--color-dark);
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .top-bar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .top-bar-left a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.75);
+    transition: color var(--transition-base);
+  }
+
+  .top-bar-left a:hover {
+    color: var(--color-accent);
+  }
+
+  .top-bar-left svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    padding: 3px 10px;
+    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border-radius: 2px;
+  }
+
+  .lang-btn:hover,
+  .lang-btn.active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg-white);
+  }
+
+  @media (max-width: 1200px) {
+    .top-bar-left {
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .top-bar-right {
+      display: none;
+    }
+  }
+</style>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="tel:{{phone}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        {{phone}}
+      </a>
+      <a href="mailto:{{email}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        {{email}}
+      </a>
+    </div>
+    <div class="top-bar-right">
+      <button class="lang-btn active">EN</button>
+      <button class="lang-btn">CN</button>
+    </div>
+  </div>
+</div>

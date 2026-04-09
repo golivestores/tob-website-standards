@@ -1,0 +1,220 @@
+<!-- BLOCK: nav-v2-mega-menu
+     Section: Navigation
+     Layout: Sticky nav (80px), logo left, center links with full-height
+             primary bg on hover + dropdown mega menus (uppercase items,
+             › arrows, border separators). Right: search icon + language
+             selector. Dark → white on scroll. Mobile hamburger menu.
+     Tags: industrial sticky
+     Tokens: --color-primary, --color-dark, --color-bg-white,
+             --color-text-primary, --color-text-secondary,
+             --color-text-muted, --font-heading, --font-body,
+             --shadow-md, --transition-base
+     Requires: (none)
+     Responsive: CTA hidden at ≤1200px; links hidden, hamburger shown
+             at ≤768px -->
+
+<style>
+/* nav-v2: mega-menu */
+.nav-v2 {
+  background: transparent;
+  transition: all var(--transition-base);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.nav-v2-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.nav-v2-logo {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 0; min-width: 140px;
+}
+.nav-v2-logo-brand {
+  font-family: var(--font-heading);
+  font-size: 32px; font-weight: 800; color: var(--color-bg-white);
+  letter-spacing: 0.05em; line-height: 1; font-style: italic;
+  transition: color var(--transition-base);
+}
+.nav-v2-logo-sub {
+  font-family: var(--font-body);
+  font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.7);
+  letter-spacing: 0.25em; text-transform: uppercase;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  padding: 2px 0; margin-top: 2px;
+  transition: all var(--transition-base);
+}
+
+.nav-v2-links {
+  display: flex; align-items: stretch; gap: 0; height: 100%;
+}
+.nav-v2-menu-item {
+  display: flex; align-items: stretch; position: relative;
+}
+.nav-v2-link {
+  position: relative;
+  padding: 0 1.5vw;
+  font-family: var(--font-heading);
+  font-size: 18px; font-weight: 600;
+  color: var(--color-bg-white);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: flex; align-items: center;
+  transition: color var(--transition-base), background var(--transition-base);
+}
+.nav-v2-link:hover,
+.nav-v2-menu-item:hover > .nav-v2-link {
+  background: var(--color-primary);
+  color: var(--color-dark);
+}
+
+/* Dropdown */
+.nav-v2-dropdown {
+  position: absolute;
+  top: 100%; left: 0;
+  min-width: 260px;
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-md);
+  opacity: 0; visibility: hidden;
+  transform: translateY(10px);
+  transition: all var(--transition-base);
+  z-index: 100;
+  padding: 8px 0;
+}
+.nav-v2-menu-item:hover .nav-v2-dropdown {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.nav-v2-dropdown a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 15px; color: var(--color-text-primary);
+  font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; line-height: 1.4;
+  transition: all var(--transition-base);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.nav-v2-dropdown a:last-child { border-bottom: none; }
+.nav-v2-dropdown a::after {
+  content: "\203A"; font-size: 22px; font-weight: 300;
+  color: var(--color-text-muted); transition: color var(--transition-base);
+}
+.nav-v2-dropdown a:hover { color: var(--color-primary); }
+.nav-v2-dropdown a:hover::after { color: var(--color-primary); }
+
+/* Right group */
+.nav-v2-right {
+  display: flex; align-items: center; gap: 16px;
+}
+.nav-v2-search {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--color-bg-white);
+  transition: color var(--transition-base);
+}
+.nav-v2-search:hover { color: var(--color-primary); }
+.nav-v2-search svg { width: 20px; height: 20px; fill: currentColor; }
+.nav-v2-lang {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 500;
+  color: var(--color-bg-white);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+.nav-v2-lang svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* Scrolled state */
+.header-scrolled .nav-v2 {
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-md);
+}
+.header-scrolled .nav-v2-logo-brand { color: var(--color-dark); }
+.header-scrolled .nav-v2-logo-sub {
+  color: rgba(0,0,0,0.5); border-color: rgba(0,0,0,0.2);
+}
+.header-scrolled .nav-v2-link { color: var(--color-dark); }
+.header-scrolled .nav-v2-link:hover,
+.header-scrolled .nav-v2-menu-item:hover > .nav-v2-link {
+  background: var(--color-primary); color: var(--color-dark);
+}
+.header-scrolled .nav-v2-search { color: var(--color-dark); }
+.header-scrolled .nav-v2-search:hover { color: var(--color-primary); }
+.header-scrolled .nav-v2-lang {
+  border-color: rgba(0,0,0,0.2); color: var(--color-dark);
+}
+
+/* Hamburger */
+.nav-v2-hamburger {
+  display: none; width: 40px; height: 40px;
+  position: relative; cursor: pointer;
+  background: none; border: none;
+}
+.nav-v2-hamburger span {
+  position: absolute; display: block; height: 2px; width: 24px;
+  background: var(--color-bg-white);
+  left: 50%; transform: translateX(-50%);
+  transition: all 0.3s ease-out;
+}
+.nav-v2-hamburger span:nth-child(1) { top: calc(50% - 7px); }
+.nav-v2-hamburger span:nth-child(2) { top: 50%; }
+.nav-v2-hamburger span:nth-child(3) { top: calc(50% + 7px); }
+.header-scrolled .nav-v2-hamburger span { background: var(--color-dark); }
+
+@media (max-width: 1200px) {
+  .nav-v2-lang { display: none; }
+  .nav-v2-link { padding: 0 1.2vw; font-size: 16px; }
+}
+@media (max-width: 768px) {
+  .nav-v2-links, .nav-v2-right { display: none; }
+  .nav-v2-hamburger {
+    display: flex; align-items: center; justify-content: center;
+  }
+}
+</style>
+
+<nav class="nav-v2">
+  <div class="nav-v2-inner">
+    <a href="/" class="nav-v2-logo">
+      <span class="nav-v2-logo-brand">{{logo_text}}</span>
+      <span class="nav-v2-logo-sub">{{logo_subtitle}}</span>
+    </a>
+    <div class="nav-v2-links">
+      <a href="{{nav_1_url}}" class="nav-v2-link">{{nav_1_label}}</a>
+      <div class="nav-v2-menu-item">
+        <a href="{{nav_2_url}}" class="nav-v2-link">{{nav_2_label}}</a>
+        <div class="nav-v2-dropdown">
+          <a href="{{dropdown_2_1_url}}">{{dropdown_2_1_label}}</a>
+          <a href="{{dropdown_2_2_url}}">{{dropdown_2_2_label}}</a>
+          <a href="{{dropdown_2_3_url}}">{{dropdown_2_3_label}}</a>
+        </div>
+      </div>
+      <div class="nav-v2-menu-item">
+        <a href="{{nav_3_url}}" class="nav-v2-link">{{nav_3_label}}</a>
+        <div class="nav-v2-dropdown">
+          <a href="{{dropdown_3_1_url}}">{{dropdown_3_1_label}}</a>
+          <a href="{{dropdown_3_2_url}}">{{dropdown_3_2_label}}</a>
+          <a href="{{dropdown_3_3_url}}">{{dropdown_3_3_label}}</a>
+          <a href="{{dropdown_3_4_url}}">{{dropdown_3_4_label}}</a>
+        </div>
+      </div>
+      <a href="{{nav_4_url}}" class="nav-v2-link">{{nav_4_label}}</a>
+      <a href="{{nav_5_url}}" class="nav-v2-link">{{nav_5_label}}</a>
+      <a href="{{nav_6_url}}" class="nav-v2-link">{{nav_6_label}}</a>
+    </div>
+    <div class="nav-v2-right">
+      <div class="nav-v2-search">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </div>
+      <div class="nav-v2-lang">{{lang_label}} <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div>
+    </div>
+    <button class="nav-v2-hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>

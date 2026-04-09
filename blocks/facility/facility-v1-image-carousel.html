@@ -1,0 +1,328 @@
+<!-- BLOCK: facility-v1-image-carousel
+     Section: Facility / Gallery
+     Layout: Light neutral background. Centered section header (label + h2 + subtitle).
+             Full-width rounded image slider with CSS transform sliding. Each slide: image
+             with bottom gradient caption overlay (h3 + p). Below: prev/next circle
+             buttons flanking pill-dot indicators.
+     Tags: elegant content grid
+     Tokens: --color-primary, --color-bg-neutral, --color-bg-white, --color-text-primary,
+             --color-text-secondary, --font-heading, --font-body, --shadow-sm,
+             --transition-base
+     Requires: container, section-header, reveal
+     Responsive: image height reduced at ≤1200px, further reduced at ≤768px -->
+
+<style>
+/* facility-v1: image-carousel */
+
+.fac-v1 {
+  padding: 100px 0;
+  background: var(--color-bg-neutral);
+}
+
+.fac-v1-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* ---- Slider ---- */
+
+.fac-v1-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.fac-v1-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fac-v1-slide {
+  min-width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fac-v1-slide img {
+  width: 100%;
+  height: clamp(400px, 50vw, 620px);
+  object-fit: cover;
+  display: block;
+}
+
+.fac-v1-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 40px;
+  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+  color: var(--color-bg-white);
+}
+
+.fac-v1-caption-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.fac-v1-caption-p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ---- Navigation ---- */
+
+.fac-v1-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.fac-v1-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-white);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.fac-v1-arrow:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(0,0,0,0.04);
+  box-shadow: var(--shadow-sm);
+}
+
+.fac-v1-arrow svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.fac-v1-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fac-v1-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,0.12);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.fac-v1-dot.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  width: 28px;
+  border-radius: 5px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1200px) {
+  .fac-v1 {
+    padding: 80px 0;
+  }
+
+  .fac-v1-slide img {
+    height: clamp(320px, 45vw, 480px);
+  }
+
+  .fac-v1-caption {
+    padding: 24px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fac-v1 {
+    padding: 60px 0;
+  }
+
+  .fac-v1-slide img {
+    height: 220px;
+  }
+
+  .fac-v1-caption {
+    padding: 16px 20px;
+  }
+
+  .fac-v1-caption-h3 {
+    font-size: 18px;
+  }
+
+  .fac-v1-caption-p {
+    font-size: 13px;
+  }
+
+  .fac-v1-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .fac-v1-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+</style>
+
+<section class="fac-v1">
+  <div class="container">
+
+    <div class="fac-v1-head section-header reveal">
+      <div class="section-tag">{{tag}}</div>
+      <h2 class="section-title">{{title}}</h2>
+      <p class="section-subtitle">{{subtitle}}</p>
+    </div>
+
+    <div class="fac-v1-slider reveal reveal-d1" id="fac-v1-slider" aria-label="Facility image carousel" role="region">
+      <div class="fac-v1-track" id="fac-v1-track">
+
+        <div class="fac-v1-slide">
+          <img src="{{slide_1_image}}" alt="{{slide_1_alt}}" loading="lazy">
+          <div class="fac-v1-caption">
+            <h3 class="fac-v1-caption-h3">{{slide_1_title}}</h3>
+            <p class="fac-v1-caption-p">{{slide_1_description}}</p>
+          </div>
+        </div>
+
+        <div class="fac-v1-slide">
+          <img src="{{slide_2_image}}" alt="{{slide_2_alt}}" loading="lazy">
+          <div class="fac-v1-caption">
+            <h3 class="fac-v1-caption-h3">{{slide_2_title}}</h3>
+            <p class="fac-v1-caption-p">{{slide_2_description}}</p>
+          </div>
+        </div>
+
+        <div class="fac-v1-slide">
+          <img src="{{slide_3_image}}" alt="{{slide_3_alt}}" loading="lazy">
+          <div class="fac-v1-caption">
+            <h3 class="fac-v1-caption-h3">{{slide_3_title}}</h3>
+            <p class="fac-v1-caption-p">{{slide_3_description}}</p>
+          </div>
+        </div>
+
+        <div class="fac-v1-slide">
+          <img src="{{slide_4_image}}" alt="{{slide_4_alt}}" loading="lazy">
+          <div class="fac-v1-caption">
+            <h3 class="fac-v1-caption-h3">{{slide_4_title}}</h3>
+            <p class="fac-v1-caption-p">{{slide_4_description}}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <nav class="fac-v1-nav" aria-label="Carousel controls">
+      <button class="fac-v1-arrow" id="fac-v1-prev" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="fac-v1-dots" id="fac-v1-dots" role="tablist" aria-label="Slide indicators">
+        <button class="fac-v1-dot active" data-index="0" role="tab" aria-label="Slide 1" aria-selected="true"></button>
+        <button class="fac-v1-dot" data-index="1" role="tab" aria-label="Slide 2" aria-selected="false"></button>
+        <button class="fac-v1-dot" data-index="2" role="tab" aria-label="Slide 3" aria-selected="false"></button>
+        <button class="fac-v1-dot" data-index="3" role="tab" aria-label="Slide 4" aria-selected="false"></button>
+      </div>
+
+      <button class="fac-v1-arrow" id="fac-v1-next" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </nav>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var track    = document.getElementById('fac-v1-track');
+  var dotsEl   = document.getElementById('fac-v1-dots');
+  var prevBtn  = document.getElementById('fac-v1-prev');
+  var nextBtn  = document.getElementById('fac-v1-next');
+
+  if (!track || !dotsEl || !prevBtn || !nextBtn) return;
+
+  var slides   = track.querySelectorAll('.fac-v1-slide');
+  var dots     = dotsEl.querySelectorAll('.fac-v1-dot');
+  var total    = slides.length;
+  var current  = 0;
+  var autoplayTimer;
+
+  function goTo(index) {
+    if (index < 0) index = total - 1;
+    if (index >= total) index = 0;
+
+    current = index;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+
+    dots.forEach(function(dot, i) {
+      var isActive = i === current;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  function startAutoplay() {
+    autoplayTimer = setInterval(function() {
+      goTo(current + 1);
+    }, 5000);
+  }
+
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    startAutoplay();
+  }
+
+  prevBtn.addEventListener('click', function() {
+    goTo(current - 1);
+    resetAutoplay();
+  });
+
+  nextBtn.addEventListener('click', function() {
+    goTo(current + 1);
+    resetAutoplay();
+  });
+
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() {
+      goTo(parseInt(dot.getAttribute('data-index'), 10));
+      resetAutoplay();
+    });
+  });
+
+  /* Pause autoplay when user tabs into the slider region */
+  var slider = document.getElementById('fac-v1-slider');
+  if (slider) {
+    slider.addEventListener('focusin', function() { clearInterval(autoplayTimer); });
+    slider.addEventListener('focusout', function() { startAutoplay(); });
+  }
+
+  startAutoplay();
+})();
+</script>

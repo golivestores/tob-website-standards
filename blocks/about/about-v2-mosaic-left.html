@@ -1,0 +1,230 @@
+<!-- BLOCK: about-v2-mosaic-left
+     Section: About / Company
+     Layout: Warm neutral bg, 2-column grid. Left: overlapping image mosaic — main tall
+             image with accent badge, 2 small thumbnails overlapping bottom-right with
+             box shadow. Right: section label, title, description paragraphs with bold
+             keywords, accent CTA button.
+     Tags: elegant split-layout
+     Tokens: --color-bg-neutral, --color-accent, --color-accent-hover, --color-bg-white,
+             --color-text-primary, --color-text-secondary, --font-heading, --font-body,
+             --transition-base
+     Requires: container, reveal
+     Responsive: 1-col stacked at ≤1200px, mosaic simplified at ≤768px -->
+
+<style>
+/* about-v2: mosaic-left */
+
+.about-mosaic {
+  padding: 100px 0;
+  background: var(--color-bg-neutral);
+  overflow: hidden;
+}
+
+.about-mosaic-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+  align-items: center;
+  position: relative;
+}
+
+.about-mosaic-imgs {
+  position: relative;
+  margin-left: -28px;
+}
+
+.about-mosaic-main {
+  overflow: hidden;
+  position: relative;
+  height: 460px;
+}
+
+.about-mosaic-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.about-mosaic-main:hover img {
+  transform: scale(1.03);
+}
+
+.about-mosaic-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: var(--color-accent);
+  color: var(--color-bg-white);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 8px 18px;
+}
+
+.about-mosaic-smalls {
+  position: absolute;
+  bottom: -20px;
+  right: -40px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.about-mosaic-sm {
+  width: 160px;
+  height: 120px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.about-mosaic-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.about-mosaic-sm:hover img {
+  transform: scale(1.06);
+}
+
+.about-mosaic-text {
+  padding: 0 0 0 80px;
+}
+
+.about-mosaic-label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.about-mosaic-title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.about-mosaic-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.about-mosaic-desc strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.about-mosaic-cta {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  background: var(--color-accent);
+  color: var(--color-bg-white);
+  padding: 12px 28px;
+  border: 2px solid var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.about-mosaic-cta:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.about-mosaic-cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 1200px) {
+  .about-mosaic-wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-mosaic-imgs {
+    margin-left: 0;
+  }
+
+  .about-mosaic-main {
+    height: 340px;
+  }
+
+  .about-mosaic-smalls {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin-top: 10px;
+  }
+
+  .about-mosaic-text {
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-mosaic {
+    padding: 60px 0;
+  }
+
+  .about-mosaic-main {
+    height: 260px;
+  }
+
+  .about-mosaic-smalls {
+    flex-wrap: wrap;
+  }
+
+  .about-mosaic-sm {
+    width: 140px;
+    height: 100px;
+  }
+}
+</style>
+
+<section class="about-mosaic">
+  <div class="container">
+    <div class="about-mosaic-wrap">
+      <div class="about-mosaic-imgs reveal">
+        <div class="about-mosaic-main">
+          <img src="{{main_image}}" alt="{{main_image_alt}}" loading="lazy">
+          <div class="about-mosaic-badge">{{badge_text}}</div>
+        </div>
+        <div class="about-mosaic-smalls">
+          <div class="about-mosaic-sm"><img src="{{small_image_1}}" alt="{{small_image_1_alt}}" loading="lazy"></div>
+          <div class="about-mosaic-sm"><img src="{{small_image_2}}" alt="{{small_image_2_alt}}" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="about-mosaic-text reveal">
+        <div class="about-mosaic-label">{{tag}}</div>
+        <h2 class="about-mosaic-title">{{title}}</h2>
+        <p class="about-mosaic-desc">{{description_1}}</p>
+        <p class="about-mosaic-desc">{{description_2}}</p>
+        <a href="{{cta_url}}" class="about-mosaic-cta">
+          {{cta_text}}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

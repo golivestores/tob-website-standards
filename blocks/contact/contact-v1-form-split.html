@@ -1,0 +1,407 @@
+<!-- BLOCK: contact-v1-form-split
+     Section: Contact / Lead Generation
+     Layout: Dark bg, centered section header, 2-col grid below:
+             left column has icon+label+text info rows, right column
+             has a glass-style form card with shimmer accent line,
+             input fields, selects, textarea, and submit button.
+             Below the grid, a full-width accent gradient CTA banner bar.
+     Tags: dark-section conversion
+     Tokens: --color-dark, --color-dark-card, --color-accent,
+             --color-accent-hover, --color-bg-white,
+             --color-text-secondary, --color-text-muted,
+             --font-heading, --font-body, --transition-base
+     Requires: container, section-header, btn-primary
+     Responsive: Gap reduced at ≤1200px; 1-col stack, form row
+             collapses, CTA banner stacks at ≤768px -->
+
+<style>
+/* contact-v1: form-split */
+
+@keyframes contact-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+.contact-section {
+  padding: 120px 0;
+  background: var(--color-dark);
+  position: relative;
+}
+
+.contact-section .section-title {
+  color: var(--color-bg-white);
+}
+
+.contact-section .section-subtitle {
+  color: rgba(255,255,255,0.5);
+}
+
+.contact-section .section-tag {
+  color: var(--color-accent);
+}
+
+.contact-section .section-tag::before,
+.contact-section .section-tag::after {
+  background: var(--color-accent);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  margin-top: 64px;
+}
+
+.contact-info h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-bg-white);
+  margin-bottom: 32px;
+}
+
+.contact-info-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.contact-info-row svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-info-label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+}
+
+.contact-info-value {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  font-family: var(--font-body);
+}
+
+.contact-form-card {
+  background: var(--color-dark-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-form-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  opacity: 0.5;
+}
+
+.contact-form-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 60%, transparent 100%);
+  animation: contact-shimmer 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-form-card h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-bg-white);
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-form-group {
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-form-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: var(--font-body);
+}
+
+.contact-form-group input,
+.contact-form-group select,
+.contact-form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  color: var(--color-bg-white);
+  font-size: 14px;
+  font-family: var(--font-body);
+  transition: border-color var(--transition-base);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.contact-form-group input:focus,
+.contact-form-group select:focus,
+.contact-form-group textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.05);
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.contact-form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.4)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+.contact-form-card .btn-primary {
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* CTA Banner */
+.contact-cta-banner {
+  padding: 24px 0;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-cta-banner .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.contact-cta-banner-text {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.contact-cta-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-dark);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.contact-cta-banner-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 1200px) {
+  .contact-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 80px 0;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .contact-form-card {
+    padding: 28px 20px;
+  }
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+  .contact-info h3 {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+  .contact-cta-banner .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .contact-cta-banner-text {
+    font-size: 14px;
+  }
+}
+</style>
+
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{tag}}</div>
+      <h2 class="section-title">{{title}}</h2>
+      <p class="section-subtitle">{{subtitle}}</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>{{info_heading}}</h3>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <span class="contact-info-label">{{info_1_label}}</span>
+            <span class="contact-info-value">{{info_1_value}}</span>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          <div>
+            <span class="contact-info-label">{{info_2_label}}</span>
+            <span class="contact-info-value">{{info_2_value}}</span>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>
+            <span class="contact-info-label">{{info_3_label}}</span>
+            <span class="contact-info-value">{{info_3_value}}</span>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <div>
+            <span class="contact-info-label">{{info_4_label}}</span>
+            <span class="contact-info-value">{{info_4_value}}</span>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <span class="contact-info-label">{{info_5_label}}</span>
+            <span class="contact-info-value">{{info_5_value}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card reveal">
+        <h3>{{form_heading}}</h3>
+        <form id="contactForm">
+          <div class="contact-form-row">
+            <div class="contact-form-group">
+              <label>{{field_1_label}}</label>
+              <input type="text" name="name" required placeholder="{{field_1_placeholder}}">
+            </div>
+            <div class="contact-form-group">
+              <label>{{field_2_label}}</label>
+              <input type="text" name="company" required placeholder="{{field_2_placeholder}}">
+            </div>
+          </div>
+          <div class="contact-form-group">
+            <label>{{field_3_label}}</label>
+            <input type="email" name="email" required placeholder="{{field_3_placeholder}}">
+          </div>
+          <div class="contact-form-row">
+            <div class="contact-form-group">
+              <label>{{field_4_label}}</label>
+              <select name="category">
+                <option value="">{{field_4_placeholder}}</option>
+                <option>{{field_4_option_1}}</option>
+                <option>{{field_4_option_2}}</option>
+                <option>{{field_4_option_3}}</option>
+                <option>{{field_4_option_4}}</option>
+              </select>
+            </div>
+            <div class="contact-form-group">
+              <label>{{field_5_label}}</label>
+              <select name="volume">
+                <option value="">{{field_5_placeholder}}</option>
+                <option>{{field_5_option_1}}</option>
+                <option>{{field_5_option_2}}</option>
+                <option>{{field_5_option_3}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="contact-form-group">
+            <label>{{field_6_label}}</label>
+            <textarea name="message" rows="4" placeholder="{{field_6_placeholder}}"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">{{submit_text}} <span>&rarr;</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner (place directly after contact section) -->
+<div class="contact-cta-banner">
+  <div class="container">
+    <span class="contact-cta-banner-text">{{cta_banner_text}}</span>
+    <a href="{{cta_url}}" class="contact-cta-banner-btn">{{cta_banner_button}} &rarr;</a>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    var originalText = btn.innerHTML;
+    btn.textContent = '{{submit_success_text}}';
+    btn.disabled = true;
+    setTimeout(function() {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      form.reset();
+    }, 3000);
+  });
+})();
+</script>

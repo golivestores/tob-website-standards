@@ -1,0 +1,130 @@
+<!-- BLOCK: features-v3-parallelogram-strip
+     Section: Features / Capabilities Strip
+     Layout: Dark bg compact strip (3vw padding). 4-column flex grid.
+             Each item: parallelogram clip-path icon container (200x120)
+             with SVG icon. Alternating: odd subtle bg, even primary bg.
+             Hover reveals large parallelogram accent behind entire item.
+     Tags: industrial dark-section bold
+     Tokens: --color-primary, --color-dark, --color-bg-white,
+             --transition-base
+     Requires: (none)
+     Responsive: Gap reduced at ≤1200px; 2-col at ≤768px, parallelogram
+             hover hidden -->
+
+<style>
+/* features-v3: parallelogram-strip */
+.features-v3 {
+  background: var(--color-dark);
+  padding: 3vw 5%;
+}
+.features-v3-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.features-v3-item {
+  flex: 0 0 25%;
+  text-align: center;
+  padding: 20px 10px;
+  position: relative;
+  cursor: pointer;
+}
+.features-v3-item::before {
+  position: absolute;
+  left: 0; bottom: 0;
+  content: '';
+  width: 100%; height: 90%;
+  opacity: 0.03;
+  transition: all ease var(--transition-base);
+  z-index: 0;
+  clip-path: polygon(25% 0%, 85% 0%, 70% 100%, 10% 100%);
+  background-color: var(--color-bg-white);
+}
+.features-v3-item:hover::before {
+  opacity: 0.4;
+  background-color: var(--color-primary);
+}
+.features-v3-icon-wrap {
+  width: 200px; height: 120px;
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.1);
+  clip-path: polygon(30% 0%, 90% 0%, 70% 100%, 10% 100%);
+  transition: background-color var(--transition-base);
+  position: relative; z-index: 1;
+}
+.features-v3-item:nth-child(2n) .features-v3-icon-wrap {
+  background-color: var(--color-primary);
+}
+.features-v3-item:hover .features-v3-icon-wrap {
+  background-color: var(--color-primary);
+}
+.features-v3-icon {
+  width: 54px; height: 54px; color: var(--color-bg-white);
+}
+.features-v3-icon svg { width: 100%; height: 100%; fill: currentColor; }
+.features-v3-title {
+  font-size: 18px; font-weight: 700;
+  color: var(--color-bg-white);
+  margin-top: 16px; font-style: italic;
+  position: relative; z-index: 1;
+}
+.features-v3-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.84);
+  line-height: 1.5;
+  padding: 10px 10px 0;
+  position: relative; z-index: 1;
+}
+
+@media (max-width: 1200px) {
+  .features-v3-icon-wrap { width: 160px; height: 100px; }
+  .features-v3-title { font-size: 16px; }
+}
+@media (max-width: 768px) {
+  .features-v3-item { flex: 0 0 50%; }
+  .features-v3-icon-wrap {
+    width: 138px; height: 80px;
+    clip-path: polygon(20% 0%, 81% 0%, 70% 100%, 10% 100%);
+  }
+  .features-v3-icon { width: 40px; height: 40px; }
+  .features-v3-title { font-size: 14px; padding: 0 5px; padding-top: 10px; }
+  .features-v3-desc { font-size: 12px; }
+  .features-v3-item::before { display: none; }
+}
+</style>
+
+<section class="features-v3">
+  <div class="features-v3-grid">
+    <div class="features-v3-item">
+      <div class="features-v3-icon-wrap">
+        <div class="features-v3-icon">{{feature_1_icon_svg}}</div>
+      </div>
+      <div class="features-v3-title">{{feature_1_title}}</div>
+      <div class="features-v3-desc">{{feature_1_description}}</div>
+    </div>
+    <div class="features-v3-item">
+      <div class="features-v3-icon-wrap">
+        <div class="features-v3-icon">{{feature_2_icon_svg}}</div>
+      </div>
+      <div class="features-v3-title">{{feature_2_title}}</div>
+      <div class="features-v3-desc">{{feature_2_description}}</div>
+    </div>
+    <div class="features-v3-item">
+      <div class="features-v3-icon-wrap">
+        <div class="features-v3-icon">{{feature_3_icon_svg}}</div>
+      </div>
+      <div class="features-v3-title">{{feature_3_title}}</div>
+      <div class="features-v3-desc">{{feature_3_description}}</div>
+    </div>
+    <div class="features-v3-item">
+      <div class="features-v3-icon-wrap">
+        <div class="features-v3-icon">{{feature_4_icon_svg}}</div>
+      </div>
+      <div class="features-v3-title">{{feature_4_title}}</div>
+      <div class="features-v3-desc">{{feature_4_description}}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,259 @@
+<!-- BLOCK: trust-v1-cert-marquee
+     Section: Trust / Certifications
+     Layout: Neutral bg box with primary-color top and bottom borders. Centered title,
+             then infinite-scroll horizontal marquee of certification items (icon + label
+             + sublabel). Fade edges on both sides. Pauses on hover.
+     Tags: industrial trust-signal
+     Tokens: --color-primary, --color-bg-neutral, --color-bg-white, --color-text-primary,
+             --color-text-muted, --font-heading, --font-body, --transition-base
+     Requires: (none -- self-contained)
+     Responsive: Smaller items and fade edges at ≤1200px, compact layout at ≤768px -->
+
+<style>
+  .cert-marquee-wrap {
+    background: var(--color-bg-neutral);
+    border-top: 3px solid var(--color-primary);
+    border-bottom: 3px solid var(--color-primary);
+    padding: 48px 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cert-marquee-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  .cert-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+  }
+
+  .cert-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .cert-marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 32px;
+    margin: 0 12px;
+    background: var(--color-bg-white);
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform var(--transition-base);
+  }
+
+  .cert-marquee-item:hover {
+    transform: translateY(-2px);
+  }
+
+  .cert-marquee-item svg,
+  .cert-marquee-item img {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+  }
+
+  .cert-marquee-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cert-marquee-item-label {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .cert-marquee-item-sublabel {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Fade edges */
+  .cert-marquee-wrap::before,
+  .cert-marquee-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .cert-marquee-wrap::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg-neutral), rgba(0, 0, 0, 0));
+  }
+
+  .cert-marquee-wrap::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg-neutral), rgba(0, 0, 0, 0));
+  }
+
+  @media (max-width: 1200px) {
+    .cert-marquee-wrap {
+      padding: 40px 0;
+    }
+
+    .cert-marquee-wrap::before,
+    .cert-marquee-wrap::after {
+      width: 60px;
+    }
+
+    .cert-marquee-item {
+      padding: 12px 24px;
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cert-marquee-wrap {
+      padding: 32px 0;
+    }
+
+    .cert-marquee-title {
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+
+    .cert-marquee-wrap::before,
+    .cert-marquee-wrap::after {
+      width: 40px;
+    }
+
+    .cert-marquee-item {
+      padding: 10px 18px;
+      margin: 0 8px;
+    }
+
+    .cert-marquee-item svg,
+    .cert-marquee-item img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .cert-marquee-item-label {
+      font-size: 0.85rem;
+    }
+
+    .cert-marquee-item-sublabel {
+      font-size: 0.7rem;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+</style>
+
+<div class="cert-marquee-wrap">
+  <div class="cert-marquee-title">{{marquee_title}}</div>
+  <div class="cert-marquee">
+    <!-- First set of items (duplicate the full set below for seamless loop) -->
+    <div class="cert-marquee-item">
+      {{cert_icon_1}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_1}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_1}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_2}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_2}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_2}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_3}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_3}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_3}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_4}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_4}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_4}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_5}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_5}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_5}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_6}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_6}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_6}}</span>
+      </div>
+    </div>
+    <!-- Duplicate set for seamless infinite scroll -->
+    <div class="cert-marquee-item">
+      {{cert_icon_1}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_1}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_1}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_2}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_2}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_2}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_3}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_3}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_3}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_4}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_4}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_4}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_5}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_5}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_5}}</span>
+      </div>
+    </div>
+    <div class="cert-marquee-item">
+      {{cert_icon_6}}
+      <div class="cert-marquee-item-text">
+        <span class="cert-marquee-item-label">{{cert_label_6}}</span>
+        <span class="cert-marquee-item-sublabel">{{cert_sublabel_6}}</span>
+      </div>
+    </div>
+  </div>
+</div>

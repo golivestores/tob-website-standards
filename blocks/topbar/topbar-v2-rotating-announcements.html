@@ -1,0 +1,89 @@
+<!-- BLOCK: topbar-v2-rotating-announcements
+     Section: Top Bar / Announcements
+     Layout: Thin dark horizontal bar, centered. Multiple text items
+             cycle with fade-up/fade-down transitions on a timer.
+     Tags: dark-chrome
+     Tokens: --color-dark, --color-dark-card, --color-accent,
+             --color-text-muted, --font-body, --transition-base
+     Requires: (none)
+     Responsive: Reduced height and font at ≤1200px; further reduced at ≤768px -->
+
+<style>
+/* topbar-v2: rotating-announcements */
+
+.announce-bar {
+  height: 40px;
+  background: var(--color-dark-card);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  z-index: 1000;
+}
+
+.announce-bar-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.announce-bar-item {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s var(--transition-base), transform 0.5s var(--transition-base);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+
+.announce-bar-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1200px) {
+  .announce-bar {
+    height: 36px;
+  }
+  .announce-bar-item {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .announce-bar {
+    height: 32px;
+  }
+  .announce-bar-item {
+    font-size: 11px;
+  }
+}
+</style>
+
+<div class="announce-bar" id="announceBar">
+  <div class="announce-bar-inner">
+    <span class="announce-bar-item is-active">{{announcement_1}}</span>
+    <span class="announce-bar-item">{{announcement_2}}</span>
+    <span class="announce-bar-item">{{announcement_3}}</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  var items = document.querySelectorAll('#announceBar .announce-bar-item');
+  if (!items.length) return;
+  var current = 0;
+  items[0].classList.add('is-active');
+  setInterval(function() {
+    items[current].classList.remove('is-active');
+    current = (current + 1) % items.length;
+    items[current].classList.add('is-active');
+  }, 3500);
+})();
+</script>

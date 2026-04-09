@@ -1,0 +1,248 @@
+<!-- BLOCK: process-v1-numbered-steps
+     Section: OEM & ODM Process
+     Layout: Dark bg with grid texture, 2-column layout. Left: section header (dark overrides)
+             + numbered steps with gradient badges and connecting vertical line + CTA button.
+             Right: large image with red border offset.
+     Tags: industrial dark-section process
+     Tokens: --color-dark, --color-dark-lighter, --color-bg-white, --color-primary,
+             --color-primary-dark, --color-text-muted, --color-accent, --color-accent-hover,
+             --font-heading, --font-body, --shadow-lg, --transition-base
+     Requires: container, section-header, reveal, btn-primary
+     Responsive: Reduced gap at ≤1200px, 1-col stack with image first at ≤768px -->
+
+<style>
+  .oem-section {
+    background: var(--color-dark);
+    padding: 80px 0;
+  }
+
+  .oem-section .section-header h2 {
+    color: var(--color-bg-white);
+  }
+
+  .oem-section .section-header p {
+    color: var(--color-text-muted);
+  }
+
+  .oem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-top: 50px;
+  }
+
+  .oem-steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* Vertical connecting line */
+  .oem-steps::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 48px;
+    bottom: 24px;
+    width: 2px;
+    background: var(--color-dark-lighter);
+  }
+
+  .oem-step {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .oem-step-num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-bg-white);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .oem-step-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-bg-white);
+    margin-bottom: 8px;
+  }
+
+  .oem-step-content p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .oem-image {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .oem-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 400px;
+  }
+
+  .oem-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  /* CTA below steps (optional) */
+  .oem-cta {
+    margin-top: 36px;
+    padding-left: 72px; /* aligned with step content */
+  }
+
+  .oem-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: var(--color-accent);
+    color: var(--color-bg-white);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background var(--transition-base), transform var(--transition-base);
+  }
+
+  .oem-cta a:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 1200px) {
+    .oem-grid {
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .oem-section {
+      padding: 60px 0;
+    }
+
+    .oem-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      margin-top: 36px;
+    }
+
+    /* Image first on mobile */
+    .oem-image {
+      order: -1;
+    }
+
+    .oem-image img {
+      min-height: 260px;
+    }
+
+    .oem-steps::before {
+      left: 20px;
+      top: 40px;
+    }
+
+    .oem-step-num {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+
+    .oem-step {
+      gap: 18px;
+    }
+
+    .oem-step-content h3 {
+      font-size: 1.1rem;
+    }
+
+    .oem-cta {
+      padding-left: 58px;
+    }
+  }
+</style>
+
+<section class="oem-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>{{section_title}}</h2>
+      <p>{{section_subtitle}}</p>
+    </div>
+
+    <div class="oem-grid">
+      <div class="oem-steps">
+        <div class="oem-step reveal">
+          <div class="oem-step-num">1</div>
+          <div class="oem-step-content">
+            <h3>{{step_1_title}}</h3>
+            <p>{{step_1_desc}}</p>
+          </div>
+        </div>
+
+        <div class="oem-step reveal">
+          <div class="oem-step-num">2</div>
+          <div class="oem-step-content">
+            <h3>{{step_2_title}}</h3>
+            <p>{{step_2_desc}}</p>
+          </div>
+        </div>
+
+        <div class="oem-step reveal">
+          <div class="oem-step-num">3</div>
+          <div class="oem-step-content">
+            <h3>{{step_3_title}}</h3>
+            <p>{{step_3_desc}}</p>
+          </div>
+        </div>
+
+        <div class="oem-step reveal">
+          <div class="oem-step-num">4</div>
+          <div class="oem-step-content">
+            <h3>{{step_4_title}}</h3>
+            <p>{{step_4_desc}}</p>
+          </div>
+        </div>
+
+        <div class="oem-cta reveal">
+          <a href="{{cta_link}}">
+            {{cta_text}}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="oem-image reveal">
+        <img src="{{image_src}}" alt="{{image_alt}}" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>

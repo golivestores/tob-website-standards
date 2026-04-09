@@ -1,0 +1,213 @@
+<!-- BLOCK: products-v1-4col-cards
+     Section: Product Categories
+     Layout: Neutral bg, centered section header, 4-column card grid. Each card:
+             product photo with bottom gradient overlay, title, description,
+             learn-more arrow link. Cards lift on hover with shadow upgrade.
+     Tags: industrial grid
+     Tokens: --color-bg-neutral, --color-bg-white, --color-text-primary,
+             --color-text-muted, --color-primary, --color-primary-dark,
+             --shadow-sm, --shadow-md, --font-heading, --font-body,
+             --transition-base
+     Requires: container, section-header, reveal, learn-more
+     Responsive: 2-col at ≤1200px; 1-col, reduced padding/heights at ≤768px -->
+
+<style>
+/* prod-v1: 4col-cards */
+
+.prod-v1 {
+  background: var(--color-bg-neutral);
+  padding: 80px 0;
+}
+
+.prod-v1-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.prod-v1-card {
+  background: var(--color-bg-white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.prod-v1-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.prod-v1-card-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.prod-v1-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.prod-v1-card:hover .prod-v1-card-img img {
+  transform: scale(1.08);
+}
+
+.prod-v1-card-img::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+  pointer-events: none;
+}
+
+.prod-v1-card-body {
+  padding: 24px;
+}
+
+.prod-v1-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+.prod-v1-card-body p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.prod-v1-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-base), gap var(--transition-base);
+}
+
+.prod-v1-card-link:hover {
+  color: var(--color-primary-dark);
+  gap: 10px;
+}
+
+.prod-v1-card-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+  .prod-v1-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .prod-v1 {
+    padding: 60px 0;
+  }
+
+  .prod-v1-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+
+  .prod-v1-card-img {
+    height: 200px;
+  }
+
+  .prod-v1-card-body {
+    padding: 20px;
+  }
+}
+</style>
+
+<section class="prod-v1">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">{{section_title}}</h2>
+      <p class="section-subtitle">{{section_subtitle}}</p>
+    </div>
+
+    <div class="prod-v1-grid">
+      <div class="prod-v1-card reveal">
+        <div class="prod-v1-card-img">
+          <img src="{{product_1_image}}" alt="{{product_1_title}}" loading="lazy" />
+        </div>
+        <div class="prod-v1-card-body">
+          <h3>{{product_1_title}}</h3>
+          <p>{{product_1_description}}</p>
+          <a href="{{product_1_link}}" class="prod-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="prod-v1-card reveal">
+        <div class="prod-v1-card-img">
+          <img src="{{product_2_image}}" alt="{{product_2_title}}" loading="lazy" />
+        </div>
+        <div class="prod-v1-card-body">
+          <h3>{{product_2_title}}</h3>
+          <p>{{product_2_description}}</p>
+          <a href="{{product_2_link}}" class="prod-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="prod-v1-card reveal">
+        <div class="prod-v1-card-img">
+          <img src="{{product_3_image}}" alt="{{product_3_title}}" loading="lazy" />
+        </div>
+        <div class="prod-v1-card-body">
+          <h3>{{product_3_title}}</h3>
+          <p>{{product_3_description}}</p>
+          <a href="{{product_3_link}}" class="prod-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="prod-v1-card reveal">
+        <div class="prod-v1-card-img">
+          <img src="{{product_4_image}}" alt="{{product_4_title}}" loading="lazy" />
+        </div>
+        <div class="prod-v1-card-body">
+          <h3>{{product_4_title}}</h3>
+          <p>{{product_4_description}}</p>
+          <a href="{{product_4_link}}" class="prod-v1-card-link">
+            Learn More
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

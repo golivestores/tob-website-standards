@@ -1,0 +1,548 @@
+<!-- BLOCK: hero-v3-slideshow-overlay
+     Section: Hero
+     Layout: Full-viewport (100vh) dark slideshow. Multiple cross-fading slides
+             (video or image background) with Ken Burns scale effect. Dark
+             left-heavy gradient overlay. Left-aligned content: pulsing dot
+             badge, massive headline with accent keyword, subtitle, two CTAs.
+             Bottom bar: dot indicators left, scroll indicator center, prev/next
+             arrow buttons right.
+     Tags: dark-section video-bg bold
+     Tokens: --color-dark, --color-primary, --color-bg-white, --font-heading, --font-body, --transition-base
+     Requires: container, btn-primary, btn-ghost-white
+     Responsive: Text max-width narrowed to 580px at ≤1200px; controls hidden,
+             buttons stacked, min-height 580px at ≤768px -->
+
+<style>
+/* hero-v3: slideshow-overlay */
+
+/* ---- Keyframes ---- */
+@keyframes hero-v3-fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-v3-pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.6); opacity: 0.4; }
+}
+
+@keyframes hero-v3-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ---- Section shell ---- */
+.hero-v3 {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: var(--color-dark);
+}
+
+/* ---- Slides ---- */
+.hero-v3-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-v3-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.hero-v3-slide.hero-v3-active {
+  opacity: 1;
+}
+
+/* Ken Burns: image slides */
+.hero-v3-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  transition: transform 10s ease-out;
+}
+
+.hero-v3-slide.hero-v3-active .hero-v3-slide-bg {
+  transform: scale(1);
+}
+
+/* Ken Burns: video slides */
+.hero-v3-slide-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Gradient overlay ---- */
+.hero-v3-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.88) 0%,
+    rgba(0,0,0,0.88) 40%,
+    rgba(0,0,0,0.20) 100%
+  );
+}
+
+/* ---- Content ---- */
+.hero-v3-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: max(4vw, 24px);
+}
+
+.hero-v3-text {
+  max-width: 680px;
+}
+
+/* Badge */
+.hero-v3-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: hero-v3-fadeUp 0.8s ease 0.3s forwards;
+}
+
+.hero-v3-pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: hero-v3-pulse-dot 2s ease infinite;
+  flex-shrink: 0;
+}
+
+.hero-v3-badge-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Headline */
+.hero-v3-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 6.5vw, 72px);
+  font-weight: 800;
+  line-height: 1.0;
+  color: var(--color-bg-white);
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: hero-v3-fadeUp 0.8s ease 0.5s forwards;
+}
+
+.hero-v3-h1 .hero-v3-accent {
+  color: var(--color-primary);
+}
+
+/* Subtitle */
+.hero-v3-sub {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.60);
+  max-width: 520px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: hero-v3-fadeUp 0.8s ease 0.7s forwards;
+}
+
+/* CTA group */
+.hero-v3-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: hero-v3-fadeUp 0.8s ease 0.9s forwards;
+}
+
+/* Solid primary CTA */
+.hero-v3-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.hero-v3-btn-primary:hover {
+  background: transparent;
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* Ghost white CTA */
+.hero-v3-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--color-bg-white);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.hero-v3-btn-ghost:hover {
+  border-color: var(--color-bg-white);
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+}
+
+/* ---- Bottom controls bar ---- */
+.hero-v3-controls {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(4vw, 24px);
+}
+
+/* Dot indicators */
+.hero-v3-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hero-v3-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.50);
+  background: transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-v3-dot.hero-v3-dot-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  width: 32px;
+  border-radius: 4px;
+}
+
+/* Scroll indicator (center) */
+.hero-v3-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.40);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.hero-v3-scroll-arrow {
+  animation: hero-v3-bounce 2s ease infinite;
+}
+
+/* Prev / Next arrow buttons */
+.hero-v3-arrows {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hero-v3-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.30);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg-white);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.hero-v3-arrow:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1200px) {
+  .hero-v3-text {
+    max-width: 580px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v3 {
+    min-height: 580px;
+  }
+
+  .hero-v3-controls {
+    display: none;
+  }
+
+  .hero-v3-btns {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .hero-v3-btn-primary,
+  .hero-v3-btn-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-v3-sub {
+    max-width: 100%;
+  }
+}
+</style>
+
+<!-- Slides data: duplicate .hero-v3-slide blocks for each slide.
+     First slide uses video; subsequent slides use .hero-v3-slide-bg with inline background-image.
+     Add matching .hero-v3-slide-content blocks inside .hero-v3-text-group. -->
+<section class="hero-v3" id="hero-v3">
+
+  <!-- ── Slides ── -->
+  <div class="hero-v3-slides">
+
+    <!-- Slide 1 — video background -->
+    <div class="hero-v3-slide hero-v3-active" data-index="0">
+      <video class="hero-v3-slide-video" autoplay muted loop playsinline>
+        <source src="{{slide_1_video_src}}" type="video/mp4">
+      </video>
+      <div class="hero-v3-overlay"></div>
+    </div>
+
+    <!-- Slide 2 — image background -->
+    <div class="hero-v3-slide" data-index="1">
+      <div class="hero-v3-slide-bg" style="background-image:url('{{slide_2_image_src}}')"></div>
+      <div class="hero-v3-overlay"></div>
+    </div>
+
+    <!-- Slide 3 — image background -->
+    <div class="hero-v3-slide" data-index="2">
+      <div class="hero-v3-slide-bg" style="background-image:url('{{slide_3_image_src}}')"></div>
+      <div class="hero-v3-overlay"></div>
+    </div>
+
+  </div>
+
+  <!-- ── Left-aligned content ── -->
+  <div class="container hero-v3-content">
+    <div class="hero-v3-text" id="heroV3Text">
+
+      <!-- Slide 1 content (visible by default; JS swaps text per slide) -->
+      <div class="hero-v3-label">
+        <span class="hero-v3-pulse"></span>
+        <span class="hero-v3-badge-text">{{slide_1_badge}}</span>
+      </div>
+      <h1 class="hero-v3-h1">
+        {{slide_1_headline_line1}}<br>
+        {{slide_1_headline_line2}} <span class="hero-v3-accent">{{slide_1_headline_accent}}</span>
+      </h1>
+      <p class="hero-v3-sub">{{slide_1_subtitle}}</p>
+      <div class="hero-v3-btns">
+        <a href="{{slide_1_cta_primary_url}}" class="hero-v3-btn-primary">{{slide_1_cta_primary_text}} &rarr;</a>
+        <a href="{{slide_1_cta_secondary_url}}" class="hero-v3-btn-ghost">{{slide_1_cta_secondary_text}} &darr;</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Bottom controls ── -->
+  <div class="hero-v3-controls">
+
+    <!-- Dot indicators -->
+    <div class="hero-v3-dots" role="tablist" aria-label="Slide indicators">
+      <button class="hero-v3-dot hero-v3-dot-active" data-target="0" role="tab" aria-label="Slide 1"></button>
+      <button class="hero-v3-dot" data-target="1" role="tab" aria-label="Slide 2"></button>
+      <button class="hero-v3-dot" data-target="2" role="tab" aria-label="Slide 3"></button>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-v3-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <span class="hero-v3-scroll-arrow">&#8595;</span>
+    </div>
+
+    <!-- Prev / Next arrows -->
+    <div class="hero-v3-arrows">
+      <button class="hero-v3-arrow" id="heroV3Prev" aria-label="Previous slide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+      <button class="hero-v3-arrow" id="heroV3Next" aria-label="Next slide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Per-slide text content — extend this array to match the number of slides above -->
+<script>
+(function() {
+  'use strict';
+
+  var SLIDES_DATA = [
+    {
+      badge:          '{{slide_1_badge}}',
+      headlineLine1:  '{{slide_1_headline_line1}}',
+      headlineLine2:  '{{slide_1_headline_line2}}',
+      headlineAccent: '{{slide_1_headline_accent}}',
+      subtitle:       '{{slide_1_subtitle}}',
+      ctaPrimaryText: '{{slide_1_cta_primary_text}}',
+      ctaPrimaryUrl:  '{{slide_1_cta_primary_url}}',
+      ctaGhostText:   '{{slide_1_cta_secondary_text}}',
+      ctaGhostUrl:    '{{slide_1_cta_secondary_url}}'
+    },
+    {
+      badge:          '{{slide_2_badge}}',
+      headlineLine1:  '{{slide_2_headline_line1}}',
+      headlineLine2:  '{{slide_2_headline_line2}}',
+      headlineAccent: '{{slide_2_headline_accent}}',
+      subtitle:       '{{slide_2_subtitle}}',
+      ctaPrimaryText: '{{slide_2_cta_primary_text}}',
+      ctaPrimaryUrl:  '{{slide_2_cta_primary_url}}',
+      ctaGhostText:   '{{slide_2_cta_secondary_text}}',
+      ctaGhostUrl:    '{{slide_2_cta_secondary_url}}'
+    },
+    {
+      badge:          '{{slide_3_badge}}',
+      headlineLine1:  '{{slide_3_headline_line1}}',
+      headlineLine2:  '{{slide_3_headline_line2}}',
+      headlineAccent: '{{slide_3_headline_accent}}',
+      subtitle:       '{{slide_3_subtitle}}',
+      ctaPrimaryText: '{{slide_3_cta_primary_text}}',
+      ctaPrimaryUrl:  '{{slide_3_cta_primary_url}}',
+      ctaGhostText:   '{{slide_3_cta_secondary_text}}',
+      ctaGhostUrl:    '{{slide_3_cta_secondary_url}}'
+    }
+  ];
+
+  var AUTO_INTERVAL = 5000;
+
+  var slides   = document.querySelectorAll('.hero-v3-slide');
+  var dots     = document.querySelectorAll('.hero-v3-dot');
+  var textBox  = document.getElementById('heroV3Text');
+  var prevBtn  = document.getElementById('heroV3Prev');
+  var nextBtn  = document.getElementById('heroV3Next');
+  var current  = 0;
+  var timer    = null;
+
+  function renderText(data) {
+    textBox.innerHTML =
+      '<div class="hero-v3-label">' +
+        '<span class="hero-v3-pulse"></span>' +
+        '<span class="hero-v3-badge-text">' + data.badge + '</span>' +
+      '</div>' +
+      '<h1 class="hero-v3-h1">' +
+        data.headlineLine1 + '<br>' +
+        data.headlineLine2 + ' <span class="hero-v3-accent">' + data.headlineAccent + '</span>' +
+      '</h1>' +
+      '<p class="hero-v3-sub">' + data.subtitle + '</p>' +
+      '<div class="hero-v3-btns">' +
+        '<a href="' + data.ctaPrimaryUrl + '" class="hero-v3-btn-primary">' + data.ctaPrimaryText + ' \u2192</a>' +
+        '<a href="' + data.ctaGhostUrl  + '" class="hero-v3-btn-ghost">'   + data.ctaGhostText  + ' \u2193</a>' +
+      '</div>';
+  }
+
+  function goTo(index) {
+    slides[current].classList.remove('hero-v3-active');
+    dots[current].classList.remove('hero-v3-dot-active');
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add('hero-v3-active');
+    dots[current].classList.add('hero-v3-dot-active');
+    renderText(SLIDES_DATA[current]);
+  }
+
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(function() { goTo(current + 1); }, AUTO_INTERVAL);
+  }
+
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  /* Dot clicks */
+  dots.forEach(function(dot, i) {
+    dot.addEventListener('click', function() {
+      goTo(i);
+      stopAuto();
+      startAuto();
+    });
+  });
+
+  /* Arrow clicks */
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function() {
+      goTo(current - 1);
+      stopAuto();
+      startAuto();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function() {
+      goTo(current + 1);
+      stopAuto();
+      startAuto();
+    });
+  }
+
+  startAuto();
+})();
+</script>

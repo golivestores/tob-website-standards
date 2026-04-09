@@ -1,0 +1,162 @@
+<!-- BLOCK: trust-v2-grayscale-marquee
+     Section: Trust / Certifications
+     Layout: Full-width bar with subtle top/bottom borders. Infinite-scroll marquee of
+             certification logos + labels. Logos fully grayscale by default, color + accent
+             text on hover. No header label. Fade gradient at both edges.
+     Tags: elegant trust-signal minimal
+     Tokens: --color-bg-white, --color-accent, --color-text-primary, --color-text-secondary,
+             --font-heading, --font-body, --transition-base
+     Requires: (none)
+     Responsive: Items slightly smaller at ≤1200px, compact at ≤768px -->
+
+<style>
+/* trust-v2: grayscale-marquee */
+
+.trust-bar {
+  padding: 40px 0;
+  background: var(--color-bg-white);
+  overflow: hidden;
+  position: relative;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.trust-bar-track {
+  display: flex;
+  width: max-content;
+  animation: trustMarquee 30s linear infinite;
+}
+
+.trust-bar-track:hover {
+  animation-play-state: paused;
+}
+
+.trust-bar-item {
+  flex-shrink: 0;
+  padding: 0 44px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.trust-bar-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.4;
+  transition: all var(--transition-base);
+}
+
+.trust-bar-item:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.trust-bar-label {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  opacity: 0.5;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.trust-bar-label span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  margin-top: 1px;
+}
+
+.trust-bar-item:hover .trust-bar-label {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+/* Fade edges */
+.trust-bar::before,
+.trust-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trust-bar::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--color-bg-white), transparent);
+}
+
+.trust-bar::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--color-bg-white), transparent);
+}
+
+@keyframes trustMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 1200px) {
+  .trust-bar-item {
+    padding: 0 32px;
+  }
+
+  .trust-bar-item img {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .trust-bar {
+    padding: 28px 0;
+  }
+
+  .trust-bar-item {
+    padding: 0 24px;
+    gap: 12px;
+  }
+
+  .trust-bar-item img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .trust-bar-label {
+    font-size: 12px;
+  }
+
+  .trust-bar::before,
+  .trust-bar::after {
+    width: 60px;
+  }
+}
+</style>
+
+<section class="trust-bar">
+  <div class="trust-bar-track">
+    <div class="trust-bar-item"><img src="{{cert_1_image}}" alt="{{cert_1_name}}"><div class="trust-bar-label">{{cert_1_name}}<span>{{cert_1_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_2_image}}" alt="{{cert_2_name}}"><div class="trust-bar-label">{{cert_2_name}}<span>{{cert_2_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_3_image}}" alt="{{cert_3_name}}"><div class="trust-bar-label">{{cert_3_name}}<span>{{cert_3_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_4_image}}" alt="{{cert_4_name}}"><div class="trust-bar-label">{{cert_4_name}}<span>{{cert_4_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_5_image}}" alt="{{cert_5_name}}"><div class="trust-bar-label">{{cert_5_name}}<span>{{cert_5_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_6_image}}" alt="{{cert_6_name}}"><div class="trust-bar-label">{{cert_6_name}}<span>{{cert_6_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_7_image}}" alt="{{cert_7_name}}"><div class="trust-bar-label">{{cert_7_name}}<span>{{cert_7_desc}}</span></div></div>
+    <!-- Duplicate set for seamless loop -->
+    <div class="trust-bar-item"><img src="{{cert_1_image}}" alt="{{cert_1_name}}"><div class="trust-bar-label">{{cert_1_name}}<span>{{cert_1_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_2_image}}" alt="{{cert_2_name}}"><div class="trust-bar-label">{{cert_2_name}}<span>{{cert_2_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_3_image}}" alt="{{cert_3_name}}"><div class="trust-bar-label">{{cert_3_name}}<span>{{cert_3_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_4_image}}" alt="{{cert_4_name}}"><div class="trust-bar-label">{{cert_4_name}}<span>{{cert_4_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_5_image}}" alt="{{cert_5_name}}"><div class="trust-bar-label">{{cert_5_name}}<span>{{cert_5_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_6_image}}" alt="{{cert_6_name}}"><div class="trust-bar-label">{{cert_6_name}}<span>{{cert_6_desc}}</span></div></div>
+    <div class="trust-bar-item"><img src="{{cert_7_image}}" alt="{{cert_7_name}}"><div class="trust-bar-label">{{cert_7_name}}<span>{{cert_7_desc}}</span></div></div>
+  </div>
+</section>

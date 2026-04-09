@@ -1,0 +1,226 @@
+<!-- BLOCK: blog-v2-rounded-cards
+     Section: Blog / News
+     Layout: White bg, centered section header (label + h2 + subtitle), 3-column card grid with 28px gap.
+             Each card: neutral bg, 1px border, 12px radius, 16:10 image with scale-on-hover,
+             inline tag pill + date meta row, clamped title and excerpt, Read More link.
+     Tags: grid content elegant
+     Tokens: --color-primary, --color-bg-neutral, --color-bg-white, --color-text-primary, --color-text-secondary, --font-heading, --font-body, --shadow-md, --shadow-lg, --transition-base
+     Requires: container, section-header, reveal
+     Responsive: 2-col at ≤1200px, horizontal scroll (flex, 80% card width) at ≤768px -->
+
+<style>
+/* blog-v2: rounded-cards */
+
+.blog-v2-section {
+  padding: 100px 0;
+  background: var(--color-bg-white);
+}
+
+.blog-v2-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.blog-v2-head .section-tag {
+  justify-content: center;
+}
+
+.blog-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.blog-v2-card {
+  background: var(--color-bg-neutral);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.blog-v2-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.blog-v2-card-img {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.blog-v2-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.blog-v2-card:hover .blog-v2-card-img img {
+  transform: scale(1.05);
+}
+
+.blog-v2-card-body {
+  padding: 24px 24px 28px;
+}
+
+.blog-v2-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.blog-v2-card-tag {
+  color: var(--color-primary);
+  background: rgba(0, 0, 0, 0.06);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.blog-v2-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 10px;
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+
+.blog-v2-card:hover .blog-v2-card-body h3 {
+  color: var(--color-primary);
+}
+
+.blog-v2-card-body p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-v2-card-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.3s ease;
+}
+
+.blog-v2-card-link:hover {
+  gap: 10px;
+}
+
+@media (max-width: 1200px) {
+  .blog-v2-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-v2-section {
+    padding: 64px 0;
+  }
+
+  .blog-v2-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .blog-v2-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+
+  .blog-v2-head {
+    margin-bottom: 32px;
+  }
+}
+
+</style>
+
+<section class="blog-v2-section" id="{{section_id}}">
+  <div class="container">
+    <div class="blog-v2-head">
+      <div class="section-tag reveal" style="justify-content:center">{{tag}}</div>
+      <h2 class="section-title reveal">{{section_title}}</h2>
+      <p class="section-subtitle reveal">{{section_subtitle}}</p>
+    </div>
+
+    <div class="blog-v2-grid">
+
+      <!-- Card 1 -->
+      <article class="blog-v2-card reveal">
+        <div class="blog-v2-card-img">
+          <img src="{{image_1}}" alt="{{alt_1}}" loading="lazy">
+        </div>
+        <div class="blog-v2-card-body">
+          <div class="blog-v2-card-meta">
+            <span class="blog-v2-card-tag">{{tag_1}}</span>
+            <span>{{date_1}}</span>
+          </div>
+          <h3>{{title_1}}</h3>
+          <p>{{excerpt_1}}</p>
+          <a href="{{link_1}}" class="blog-v2-card-link">Read More &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="blog-v2-card reveal">
+        <div class="blog-v2-card-img">
+          <img src="{{image_2}}" alt="{{alt_2}}" loading="lazy">
+        </div>
+        <div class="blog-v2-card-body">
+          <div class="blog-v2-card-meta">
+            <span class="blog-v2-card-tag">{{tag_2}}</span>
+            <span>{{date_2}}</span>
+          </div>
+          <h3>{{title_2}}</h3>
+          <p>{{excerpt_2}}</p>
+          <a href="{{link_2}}" class="blog-v2-card-link">Read More &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="blog-v2-card reveal">
+        <div class="blog-v2-card-img">
+          <img src="{{image_3}}" alt="{{alt_3}}" loading="lazy">
+        </div>
+        <div class="blog-v2-card-body">
+          <div class="blog-v2-card-meta">
+            <span class="blog-v2-card-tag">{{tag_3}}</span>
+            <span>{{date_3}}</span>
+          </div>
+          <h3>{{title_3}}</h3>
+          <p>{{excerpt_3}}</p>
+          <a href="{{link_3}}" class="blog-v2-card-link">Read More &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

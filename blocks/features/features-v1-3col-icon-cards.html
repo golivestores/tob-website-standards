@@ -1,0 +1,149 @@
+<!-- BLOCK: features-v1-3col-icon-cards
+     Section: Features / Why Choose Us
+     Layout: White bg, section header, 3x2 card grid. Each card: neutral bg, gradient icon
+             box (56px, primary->primary-dark), bold title, description. Left border reveals
+             primary color on hover with card lift.
+     Tags: industrial grid
+     Tokens: --color-primary, --color-primary-dark, --color-bg-white, --color-text-primary,
+             --color-text-secondary, --font-heading, --font-body, --shadow-sm, --shadow-md,
+             --transition-base
+     Requires: container, section-header, reveal
+     Responsive: 2-col grid at ≤1200px; 1-col at ≤768px -->
+
+<style>
+  .why-us {
+    padding: 100px 0;
+    background: var(--color-bg-white);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .why-card {
+    background: var(--color-bg-white);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid transparent;
+    transition: all var(--transition-base);
+    position: relative;
+  }
+
+  .why-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-left-color: var(--color-primary);
+  }
+
+  .why-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    color: var(--color-bg-white);
+    flex-shrink: 0;
+  }
+
+  .why-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .why-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 12px;
+  }
+
+  .why-card p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  @media (max-width: 1200px) {
+    .why-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .why-us {
+      padding: 60px 0;
+    }
+
+    .why-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .why-card {
+      padding: 28px 24px;
+    }
+  }
+</style>
+
+<section class="why-us" id="why-us">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{tag}}</div>
+      <h2 class="section-title">{{title}}</h2>
+      <p class="section-subtitle">{{subtitle}}</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">
+          {{icon_svg_1}}
+        </div>
+        <h3>{{card_title_1}}</h3>
+        <p>{{card_description_1}}</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          {{icon_svg_2}}
+        </div>
+        <h3>{{card_title_2}}</h3>
+        <p>{{card_description_2}}</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          {{icon_svg_3}}
+        </div>
+        <h3>{{card_title_3}}</h3>
+        <p>{{card_description_3}}</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          {{icon_svg_4}}
+        </div>
+        <h3>{{card_title_4}}</h3>
+        <p>{{card_description_4}}</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          {{icon_svg_5}}
+        </div>
+        <h3>{{card_title_5}}</h3>
+        <p>{{card_description_5}}</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">
+          {{icon_svg_6}}
+        </div>
+        <h3>{{card_title_6}}</h3>
+        <p>{{card_description_6}}</p>
+      </div>
+    </div>
+  </div>
+</section>

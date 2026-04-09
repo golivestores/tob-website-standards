@@ -1,0 +1,237 @@
+<!-- BLOCK: quality-v1-image-cards-split
+     Section: Quality Control
+     Layout: Dark bg with grid texture, centered section header (dark overrides).
+             2-col split: inspection image with badge (left), 2x2 grid of
+             translucent numbered cards with icons (right).
+     Tags: industrial dark-section split-layout
+     Tokens: --color-primary, --color-accent, --color-dark, --color-bg-white,
+             --color-text-primary, --color-text-secondary, --font-heading,
+             --font-body, --shadow-sm, --shadow-md, --transition-base
+     Requires: container, section-header, reveal
+     Responsive: 1-col, image max-height capped at ≤1200px; card grid 1-col
+             at ≤768px -->
+
+<style>
+/* quality-v1: image-cards-split */
+
+.quality-v1 {
+  padding: 100px 0;
+  background: var(--color-dark);
+  position: relative;
+}
+
+/* Grid texture overlay */
+.quality-v1::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.quality-v1 > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark-theme section header overrides */
+.quality-v1 .section-tag {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.quality-v1 .section-title {
+  color: var(--color-bg-white);
+}
+
+.quality-v1 .section-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.quality-v1 .section-title::after {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+/* Layout */
+.quality-v1-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Image column */
+.quality-v1-image-col {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.quality-v1-image-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+.quality-v1-image-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+/* Cards column */
+.quality-v1-cards-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.quality-v1-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 28px 24px;
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.quality-v1-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.quality-v1-num {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.06);
+  line-height: 1;
+}
+
+.quality-v1-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  color: var(--color-accent);
+}
+
+.quality-v1-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quality-v1-card h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-bg-white);
+  margin-bottom: 8px;
+}
+
+.quality-v1-card p {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+@media (max-width: 1200px) {
+  .quality-v1-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .quality-v1-image-col {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .quality-v1-cards-col {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="quality-v1" id="quality">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{tag}}</div>
+      <h2 class="section-title">{{title}}</h2>
+      <p class="section-subtitle">{{subtitle}}</p>
+    </div>
+    <div class="quality-v1-layout">
+      <div class="quality-v1-image-col reveal">
+        <img src="{{image}}" alt="{{alt}}" loading="lazy">
+        <div class="quality-v1-image-badge">{{badge}}</div>
+      </div>
+      <div class="quality-v1-cards-col">
+
+        <div class="quality-v1-card reveal">
+          <div class="quality-v1-num">01</div>
+          <div class="quality-v1-icon">
+            <svg viewBox="0 0 24 24"><path d="{{icon_path}}"/></svg>
+          </div>
+          <h3>{{card_title}}</h3>
+          <p>{{card_desc}}</p>
+        </div>
+
+        <div class="quality-v1-card reveal">
+          <div class="quality-v1-num">02</div>
+          <div class="quality-v1-icon">
+            <svg viewBox="0 0 24 24"><path d="{{icon_path}}"/></svg>
+          </div>
+          <h3>{{card_title}}</h3>
+          <p>{{card_desc}}</p>
+        </div>
+
+        <div class="quality-v1-card reveal">
+          <div class="quality-v1-num">03</div>
+          <div class="quality-v1-icon">
+            <svg viewBox="0 0 24 24"><path d="{{icon_path}}"/></svg>
+          </div>
+          <h3>{{card_title}}</h3>
+          <p>{{card_desc}}</p>
+        </div>
+
+        <div class="quality-v1-card reveal">
+          <div class="quality-v1-num">04</div>
+          <div class="quality-v1-icon">
+            <svg viewBox="0 0 24 24"><path d="{{icon_path}}"/></svg>
+          </div>
+          <h3>{{card_title}}</h3>
+          <p>{{card_desc}}</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
